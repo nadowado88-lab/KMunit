@@ -1,0 +1,43 @@
+/* ================================================================= */
+/* RESPONSIVE CSS - MODULAR STRUCTURE */
+/* ================================================================= */
+/* This main file imports all modular responsive CSS components.
+   Each module is organized by page section for easy maintenance. */
+
+/* Import all modular CSS files */
+@import url('./01-global.css');
+@import url('./02-sidebar.css');
+@import url('./03-main-content.css');
+@import url('./04-topbar.css');
+@import url('./05-stats-cards.css');
+@import url('./06-documents.css');
+@import url('./07-list-view.css');
+@import url('./08-modals.css');
+@import url('./09-dropdowns.css');
+@import url('./10-buttons.css');
+@import url('./11-upload.css');
+
+/* ================================================================= */
+/* MODULE ORGANIZATION */
+/* ================================================================= */
+/* 01-global.css          - Base styles, box-sizing, container layout
+   02-sidebar.css         - Sidebar navigation and header controls
+   03-main-content.css    - Main content area and documents section
+   04-topbar.css          - Filter bar, search, and control inputs
+   05-stats-cards.css     - Statistics cards with responsive layouts
+   06-documents.css       - Document grid and card display
+   07-list-view.css       - Alternative list/row view layout
+   08-modals.css          - Modal dialogs and popups
+   09-dropdowns.css       - Dropdown menus
+   10-buttons.css         - Action buttons and icon buttons
+   11-upload.css          - File upload drop zone
+*/
+
+/* ================================================================= */
+/* BREAKPOINTS USED ACROSS ALL MODULES */
+/* ================================================================= */
+/* Mobile First:    320px - 768px   (Base styles)
+   Tablet:          768px - 900px   (Medium adjustments)
+   Compact Mobile:  Below 500px     (Extra small optimization)
+   Desktop:         900px and up    (Large screen enhancements)
+*/

@@ -1,0 +1,914 @@
+/* ===== RESPONSIVE MEDIA QUERIES ===== */
+/* Modern responsive design with clear breakpoints and logical organization */
+
+/* ===== MOBILE FIRST: BASE STYLES (320px - 768px) ===== */
+@media screen and (max-width: 768px) {
+    /* ========== FUNCTION: GLOBAL STYLING & LAYOUT ========== */
+    /* Purpose: Establish foundational box model and container layout for mobile */
+    * {
+        /* Function: Apply border-box sizing model to all elements for consistent spacing */
+        box-sizing: border-box;
+    }
+
+    html,
+    body {
+        /* Function: Full-screen coverage for mobile viewport */
+        width: 100%;
+        height: 100%;
+    }
+
+    .container {
+        /* Function: Create vertical flex layout for mobile (sidebar on top) */
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        height: auto;
+    }
+
+    /* ========== FUNCTION: SIDEBAR CONTAINER & LAYOUT ========== */
+    /* Purpose: Make sidebar full-width on mobile with collapsible feature */
+    .sidebar {
+        /* Function: Full-width sidebar on mobile devices */
+        width: 100%;
+        height: auto;
+        padding: 10px;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+        display: block;
+        overflow: visible;
+        transition: max-height 0.3s ease;
+        max-height: 100vh;
+        position: relative;
+        z-index: 100;
+        border-radius: 12px;
+    }
+
+    .sidebar.collapsed {
+        /* Function: Collapse sidebar to minimal height when toggled */
+        max-height: 45px;
+        padding: 10px;
+    }
+
+    .sidebar.collapsed .sidebar-nav,
+    .sidebar.collapsed .sidebar-bottom,
+    .sidebar.collapsed .subtitle,
+    .sidebar.collapsed .upload-btn {
+        /* Function: Hide sidebar content when collapsed state is active */
+        display: none;
+    }
+
+    /* ========== FUNCTION: SIDEBAR HEADER & TOP CONTROLS ========== */
+    /* Purpose: Arrange sidebar header with notification and account buttons */
+    .sidebar-header {
+        /* Function: Layout header with space between title and buttons */
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+    .sidebar-header .top-bar-right {
+        /* Function: Position notification and account buttons horizontally */
+        display: flex !important;
+        width: auto;
+        gap: 4px;
+    }
+
+    .sidebar-header .round-btn {
+        /* Function: Create circular button elements for header actions */
+        width: 28px;
+        height: 28px;
+        padding: 0 !important;
+        font-size: 14px;
+        border-radius: 50%;
+        border: 1px solid var(--gray-100);
+        background: var(--white);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+    }
+
+    .sidebar-header .notification-btn {
+        /* Function: Style notification button with yellow accent color */
+        background: var(--accent-yellow-light);
+        border-color: var(--accent-yellow);
+        color: orange;
+    }
+
+    .sidebar-header .notification-btn:hover {
+        /* Function: Highlight notification button on hover */
+        background: var(--accent-yellow);
+    }
+
+    .sidebar-header .account-btn {
+        /* Function: Style account button with primary color */
+        background: var(--primary-color);
+        border-color: var(--primary-color);
+        color: var(--white);
+    }
+
+    .sidebar-header .account-btn:hover {
+        /* Function: Highlight account button on hover with darker shade */
+        background: var(--primary-dark);
+    }
+
+    /* ========== FUNCTION: SIDEBAR TEXT & TYPOGRAPHY ========== */
+    /* Purpose: Control text sizing and spacing in sidebar sections */
+    .sidebar h2 {
+        /* Function: Sidebar title sizing for mobile display */
+        font-size: 16px;
+        margin-right: 0;
+        margin-bottom: 10px;
+        white-space: normal;
+        flex: 1;
+    }
+
+    .sidebar .subtitle {
+        /* Function: Display descriptive subtitle text in sidebar */
+        display: block;
+        font-size: 12px;
+        color: #888;
+        margin-bottom: 10px;
+    }
+
+    .sidebar .upload-btn {
+        /* Function: Add spacing below upload button in sidebar */
+        margin-bottom: 10px;
+    }
+
+    /* ========== FUNCTION: SIDEBAR NAVIGATION LAYOUT ========== */
+    /* Purpose: Arrange navigation items vertically in mobile view */
+    .sidebar-nav {
+        /* Function: Stack navigation buttons vertically with spacing */
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+        padding: 8px 0;
+        margin: 0;
+        overflow-x: visible;
+        flex: none;
+    }
+
+    .sidebar .nav-btn {
+        /* Function: Style navigation buttons for mobile - full width */
+        padding: 8px 12px;
+        font-size: 13px;
+        width: 100%;
+        white-space: nowrap;
+        margin-bottom: 0;
+    }
+
+    /* ========== FUNCTION: SIDEBAR BOTTOM SECTION ========== */
+    /* Purpose: Position settings button at bottom of sidebar */
+    .sidebar-bottom {
+        /* Function: Create bottom bar for sidebar with divider line */
+        width: 100%;
+        display: flex;
+        justify-content: flex-start;
+        padding-top: 10px;
+        padding-bottom: 15px;
+        border-top: 1px solid #ddd;
+    }
+
+    .sidebar .settings-btn {
+        /* Function: Style settings button with proper spacing and sizing */
+        padding: 8px 16px;
+        margin-bottom: 0;
+        width: auto;
+    }
+
+    /* ========== FUNCTION: MAIN CONTENT AREA ========== */
+    /* Purpose: Set padding and scrolling for document display area */
+    .main {
+        /* Function: Make main content flex to fill remaining space */
+        flex: 1;
+        padding: 10px;
+        overflow-y: auto;
+    }
+
+    .documents {
+        /* Function: Add padding to documents container section */
+        padding: 12px;
+    }
+
+    .documents h2 {
+        /* Function: Style documents section title */
+        font-size: 18px;
+        margin-bottom: 12px;
+    }
+
+    /* ========== FUNCTION: TOP BAR / FILTER CONTROLS ========== */
+    /* Purpose: Arrange search, filter, and action controls for mobile */
+    .top-bar {
+        /* Function: Stack filter controls vertically on mobile */
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+
+    .top-bar-left {
+        /* Function: Left side controls (search input, dropdown) full width */
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: stretch;
+    }
+
+    .top-bar input,
+    .top-bar select {
+        /* Function: Make filter inputs full width for mobile */
+        width: 100%;
+        min-width: 0;
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+
+    .top-bar-right {
+        /* Function: Hide right side action buttons on mobile (show on larger screens) */
+        width: 100%;
+        gap: 8px;
+        display: none;
+    }
+
+    .top-bar button {
+        /* Function: Style filter bar action buttons for mobile */
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    /* ========== FUNCTION: STATS CARDS CONTAINER ========== */
+    /* Purpose: Display stats in single column layout on mobile */
+    .top-cards {
+        /* Function: Create single-column grid for stats cards on mobile */
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 6px;
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    /* ========== FUNCTION: STATS CARD TYPOGRAPHY RESET ========== */
+    /* Purpose: Normalize text sizes within stats cards for consistent rendering */
+    .stats-card p,
+    .stats-card span,
+    .stats-card h3 {
+        /* Function: Reset typography to inherit parent sizes instead of defaults */
+        font-size: inherit;
+        font-weight: inherit;
+    }
+
+    /* ========== FUNCTION: STATS CARD MAIN LAYOUT ========== */
+    /* Purpose: Create horizontal row layout for stats card content */
+    .stats-card {
+        /* Function: Arrange icon, text, and badge horizontally in single row */
+        display: flex;
+        align-items: center;
+        padding: 12px 14px;
+        width: 100%;
+        min-height: 64px;
+        box-sizing: border-box;
+        position: relative;
+        gap: 12px;
+    }
+
+    /* ========== FUNCTION: STATS CARD ICON STYLING ========== */
+    /* Purpose: Size and style the icon container on left side of card */
+    .stats-card-icon {
+        /* Function: Create square icon container with background color */
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background: var(--gray-100);
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+    /* ========== FUNCTION: STATS CARD TEXT CONTAINER ========== */
+    /* Purpose: Arrange number and label text in middle of card */
+    .stats-card-middle {
+        /* Function: Stack stat number and label vertically */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0;
+        min-width: 0;
+        flex: 1;
+    }
+
+    .stats-number {
+        /* Function: Display main stat number prominently */
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.2;
+        margin: 0;
+    }
+
+    .stats-unit {
+        /* Function: Show unit of measurement next to number */
+        font-size: 10px;
+        font-weight: 600;
+        margin-left: 2px;
+    }
+
+    .stats-label {
+        /* Function: Display descriptive label with text truncation */
+        font-size: 11px;
+        font-weight: 400;
+        color: var(--gray-400);
+        line-height: 1.2;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin: 0;
+    }
+
+    /* ========== FUNCTION: STATS CARD BADGE STYLING ========== */
+    /* Purpose: Show status badge on right side of stats card */
+    .stats-card-badge {
+        /* Function: Create small badge label with truncation handling */
+        font-size: 8px;
+        padding: 4px 8px;
+        border-radius: 12px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        max-width: 70px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .stats-card-badge--green {
+        /* Function: Color badge green for positive/success status */
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .stats-card-badge--grey {
+        /* Function: Color badge grey for neutral status */
+        background: #e2e3e5;
+        color: #383d41;
+    }
+
+    .stats-card-badge--red {
+        /* Function: Color badge red for negative/warning status */
+        background: #f8d7da;
+        color: #721c24;
+    }
+
+    /* ========== FUNCTION: DOCUMENT GRID CONTAINER ========== */
+    /* Purpose: Display documents in responsive 2-column grid on mobile */
+    .doc-grid {
+        /* Function: Create 2-column grid layout for document cards */
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    /* ========== FUNCTION: DOCUMENT CARD STYLING ========== */
+    /* Purpose: Style individual document card appearance and spacing */
+    .doc {
+        /* Function: Add padding to document card container */
+        padding: 10px;
+    }
+
+    .doc span {
+        /* Function: Size document icon/emoji display */
+        font-size: 28px;
+    }
+
+    .doc p {
+        /* Function: Style document name/title text */
+        font-size: 13px;
+        margin-top: 6px;
+    }
+
+    .doc small {
+        /* Function: Display document metadata (date, size) in smaller text */
+        font-size: 10px;
+    }
+
+    .doc-star-btn {
+        /* Function: Create favorite/star button on document card */
+        width: 26px;
+        height: 26px;
+        font-size: 12px;
+    }
+
+    .file-pdf-icon,
+    .file-docx-icon,
+    .file-excel-icon {
+        /* Function: Size file type icons consistently */
+        font-size: 28px;
+    }
+
+    /* ========== FUNCTION: VIEW TOGGLE BUTTONS ========== */
+    /* Purpose: Allow user to switch between grid and list view */
+    .view-toggle {
+        /* Function: Space view toggle buttons horizontally */
+        gap: 6px;
+    }
+
+    .view-toggle-btn {
+        /* Function: Size view toggle button elements */
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+    }
+
+    /* ========== FUNCTION: MODAL DIALOG CONTAINER ========== */
+    /* Purpose: Create responsive modal backdrop and content wrapper */
+    .modal-backdrop {
+        /* Function: Add padding around modal for visual breathing room */
+        padding: 10px;
+    }
+
+    .modal-content {
+        /* Function: Constrain modal width and ensure responsiveness */
+        width: 100%;
+        max-width: 500px;
+    }
+
+    /* ========== FUNCTION: MODAL HEADER ========== */
+    /* Purpose: Style modal title and close button area */
+    .modal-header {
+        /* Function: Add padding to modal header section */
+        padding: 12px 15px;
+    }
+
+    .modal-header h3 {
+        /* Function: Size modal title appropriately */
+        font-size: 16px;
+    }
+
+    .modal-header small {
+        /* Function: Hide supplementary text in mobile modal header */
+        display: none;
+    }
+
+    /* ========== FUNCTION: MODAL BODY CONTENT ========== */
+    /* Purpose: Style inputs and text within modal body */
+    .modal-body {
+        /* Function: Add padding to modal content area */
+        padding: 12px 15px;
+    }
+
+    .modal-body p {
+        /* Function: Style descriptive text in modal */
+        font-size: 12px;
+    }
+
+    .modal-body input[type="text"],
+    .modal-body select {
+        /* Function: Style form inputs and dropdowns in modal */
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    /* ========== FUNCTION: MODAL ACTION BUTTONS ========== */
+    /* Purpose: Arrange and style modal action buttons (submit, cancel, etc) */
+    .modal-actions {
+        /* Function: Add padding and spacing to button container */
+        padding: 10px 15px;
+        gap: 6px;
+    }
+
+    .btn-cancel,
+    .btn-primary,
+    .btn-upload,
+    .btn-delete {
+        /* Function: Make buttons equal width and styled for mobile */
+        padding: 6px 12px;
+        font-size: 12px;
+        flex: 1;
+    }
+
+    /* ========== FUNCTION: DROPDOWN MENU STYLING ========== */
+    /* Purpose: Style more-actions dropdown menu and items */
+    .more-actions-dropdown {
+        /* Function: Set minimum width and font size for dropdown menu */
+        min-width: 180px;
+        font-size: 12px;
+    }
+
+    .more-action-item {
+        /* Function: Style individual dropdown menu items with padding */
+        padding: 6px 8px;
+        font-size: 12px;
+    }
+
+    .more-action-item i {
+        /* Function: Size icons within dropdown menu items */
+        font-size: 13px;
+    }
+
+    /* ========== FUNCTION: ACTION BUTTONS (ICON BUTTONS) ========== */
+    /* Purpose: Create small icon buttons for document actions */
+    .action-btn {
+        /* Function: Create small square icon buttons for edit/delete/etc actions */
+        width: 22px;
+        height: 22px;
+        font-size: 9px;
+    }
+
+    /* ========== FUNCTION: FILE UPLOAD DROP ZONE ========== */
+    /* Purpose: Create visible area for drag-and-drop file uploads */
+    .drop-zone {
+        /* Function: Add padding to drop zone container */
+        padding: 20px 10px;
+    }
+
+    .drop-icon {
+        /* Function: Size upload icon in drop zone */
+        font-size: 32px;
+    }
+
+    .drop-zone h4 {
+        /* Function: Style drop zone heading text */
+        font-size: 14px;
+    }
+
+    .drop-zone p {
+        /* Function: Style drop zone description text */
+        font-size: 11px;
+    }
+
+    .btn-browse {
+        /* Function: Style browse files button in drop zone */
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+
+    /* ========== FUNCTION: FILE TYPE BADGES ========== */
+    /* Purpose: Display file type indicator (PDF, DOC, etc) labels */
+    .file-type-badge {
+        /* Function: Style file type badge label */
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+
+    /* ========== FUNCTION: LIST VIEW LAYOUT ========== */
+    /* Purpose: Style document display in list/row format instead of grid */
+    .doc-grid.list-view .doc {
+        /* Function: Create flexible row layout for document list items */
+        padding: 10px 12px;
+        min-height: 50px;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        align-content: space-between;
+    }
+
+    .doc-grid.list-view .doc span {
+        /* Function: Size icon for list view (smaller than grid view) */
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+    .doc-grid.list-view .doc p {
+        /* Function: Style document name in list view */
+        font-size: 13px;
+        min-width: 120px;
+    }
+
+    .doc-grid.list-view .doc small {
+        /* Function: Display metadata with right alignment and truncation */
+        font-size: 10px;
+        min-width: 80px;
+        margin-left: 8px;
+        margin-right: 8px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        align-self: flex-end;
+        width: 100%;
+        text-align: right;
+        margin-top: auto;
+    }
+}
+
+/* ===== TABLET: MEDIUM SCREENS (768px - 900px) ===== */
+@media screen and (min-width: 769px) and (max-width: 900px) {
+    /* ========== FUNCTION: TABLET STATS CARDS LAYOUT ========== */
+    /* Purpose: Display stats in 2-column grid on tablet */
+    .top-cards {
+        /* Function: 2-column grid for stats on tablet (vs 1 on mobile, 4 on desktop) */
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats-card {
+        /* Function: Adjust spacing for tablet screen size */
+        min-height: 62px;
+        padding: 10px 12px;
+        position: relative;
+    }
+
+    .stats-card-icon {
+        /* Function: Slightly smaller icons for tablet display */
+        width: 42px;
+        height: 42px;
+        font-size: 17px;
+    }
+
+    .stats-number {
+        /* Function: Scale number font for tablet view */
+        font-size: 15px;
+    }
+
+    .stats-label {
+        /* Function: Adjust label font size for tablet */
+        font-size: 10px;
+    }
+
+    .stats-card-badge {
+        /* Function: Adjust badge sizing for tablet view */
+        font-size: 8px;
+        padding: 3px 6px;
+    }
+
+    /* ========== FUNCTION: TABLET DOCUMENT GRID ========== */
+    /* Purpose: Display 3-column document grid on tablet */
+    .doc-grid {
+        /* Function: 3-column grid layout for documents on tablet */
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+
+    /* ========== FUNCTION: TABLET SIDEBAR ========== */
+    /* Purpose: Restore sidebar width for tablet screens */
+    .sidebar {
+        /* Function: Set wider sidebar for tablet devices */
+        width: 200px;
+        padding: 15px;
+    }
+
+    /* ========== FUNCTION: TABLET MAIN CONTENT ========== */
+    /* Purpose: Adjust padding for tablet screen proportions */
+    .main {
+        /* Function: Add more padding to main content on tablet */
+        padding: 15px;
+    }
+}
+
+/* ===== EXTRA SMALL: COMPACT MOBILE (Below 500px) ===== */
+@media screen and (max-width: 500px) {
+    /* ========== FUNCTION: COMPACT MOBILE HEADERS ========== */
+    /* Purpose: Reduce header sizes for very small screens */
+    .sidebar h2 {
+        /* Function: Smaller heading for sidebar on compact mobile */
+        font-size: 14px;
+    }
+
+    .documents h2 {
+        /* Function: Smaller heading for documents section on compact mobile */
+        font-size: 16px;
+    }
+
+    /* ========== FUNCTION: COMPACT MOBILE TOP BAR ========== */
+    /* Purpose: Optimize filter controls for very small screens */
+    .top-bar input,
+    .top-bar select,
+    .top-bar button {
+        /* Function: Reduce font size for all top bar elements on compact screens */
+        font-size: 11px;
+    }
+
+    .top-bar button {
+        /* Function: Tighter padding on buttons for compact screens */
+        padding: 5px 10px;
+    }
+
+    /* ========== FUNCTION: COMPACT MOBILE STATS CARDS ========== */
+    /* Purpose: Reduce stats card text sizes for compact screens */
+    .stats-number {
+        /* Function: Smaller stat number on extra small devices */
+        font-size: 13px;
+    }
+
+    .stats-label {
+        /* Function: Smaller label text on extra small devices */
+        font-size: 10px;
+    }
+
+    .stats-card-badge {
+        /* Function: Minimal badge size for compact screens with max-width */
+        font-size: 7px;
+        padding: 2px 4px;
+        max-width: 50px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* ========== FUNCTION: COMPACT MOBILE DOCUMENT CARDS ========== */
+    /* Purpose: Optimize document card display for very small screens */
+    .doc {
+        /* Function: Minimal padding on document cards for compact screens */
+        padding: 8px;
+    }
+
+    .doc span {
+        /* Function: Smaller icons on compact screens */
+        font-size: 24px;
+    }
+
+    .doc p {
+        /* Function: Smaller document name text on compact screens */
+        font-size: 12px;
+        margin-top: 4px;
+    }
+
+    .doc small {
+        /* Function: Smaller metadata text on compact screens */
+        font-size: 9px;
+    }
+
+    /* ========== FUNCTION: COMPACT MOBILE LIST VIEW ========== */
+    /* Purpose: Optimize list view layout for very small screens */
+    .doc-grid.list-view .doc {
+        /* Function: Reduced padding for list items on compact screens */
+        padding: 8px 10px;
+        min-height: 45px;
+    }
+
+    .doc-grid.list-view .doc span {
+        /* Function: Smaller icons in list view on compact screens */
+        font-size: 16px;
+        margin-right: 10px;
+    }
+
+    .doc-grid.list-view .doc p {
+        /* Function: Smaller document name in list on compact screens */
+        font-size: 12px;
+        min-width: 100px;
+    }
+
+    .doc-grid.list-view .doc small {
+        /* Function: Smaller metadata in list on compact screens */
+        font-size: 9px;
+        min-width: 70px;
+        margin-left: 6px;
+        margin-right: 6px;
+    }
+
+    /* ========== FUNCTION: COMPACT MOBILE MODALS ========== */
+    /* Purpose: Optimize modal display for very small screens */
+    .modal-header h3 {
+        /* Function: Smaller modal title on compact screens */
+        font-size: 14px;
+    }
+
+    .modal-body p {
+        /* Function: Smaller modal body text on compact screens */
+        font-size: 11px;
+    }
+
+    .modal-body input[type="text"],
+    .modal-body select {
+        /* Function: Smaller form inputs in modals on compact screens */
+        padding: 6px;
+        font-size: 11px;
+    }
+
+    .btn-cancel,
+    .btn-primary,
+    .btn-upload,
+    .btn-delete {
+        /* Function: Smaller buttons for modals on compact screens */
+        padding: 5px 10px;
+        font-size: 11px;
+    }
+
+    /* ========== FUNCTION: COMPACT MOBILE DROPDOWNS ========== */
+    /* Purpose: Adjust dropdown menu size for compact screens */
+    .more-actions-dropdown {
+        /* Function: Narrower dropdown menu on compact screens */
+        min-width: 160px;
+        font-size: 11px;
+    }
+
+    .more-action-item {
+        /* Function: Smaller dropdown items on compact screens */
+        padding: 5px 8px;
+        font-size: 11px;
+    }
+
+    /* ========== FUNCTION: COMPACT MOBILE ICON BUTTONS ========== */
+    /* Purpose: Reduce icon button sizes for very small screens */
+    .action-btn {
+        /* Function: Smaller action buttons on compact screens */
+        width: 20px;
+        height: 20px;
+        font-size: 8px;
+    }
+
+    .doc-star-btn {
+        /* Function: Smaller star/favorite button on compact screens */
+        width: 22px;
+        height: 22px;
+        font-size: 10px;
+    }
+}
+
+/* ===== DESKTOP: LARGE SCREENS (900px and up) ===== */
+@media screen and (min-width: 901px) {
+    /* ========== FUNCTION: DESKTOP STATS CARDS LAYOUT ========== */
+    /* Purpose: Display stats in 4-column grid on desktop */
+    .top-cards {
+        /* Function: 4-column grid layout for stats cards on desktop for maximum visibility */
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stats-card {
+        /* Function: Larger stats card with CSS grid positioning for desktop */
+        grid-template-columns: auto 1fr auto;
+        min-height: 68px;
+        padding: 12px 14px;
+        position: relative;
+    }
+
+    .stats-card-icon {
+        /* Function: Larger icons with colored backgrounds for desktop view */
+        width: 46px;
+        height: 46px;
+        font-size: 19px;
+    }
+
+    /* ========== FUNCTION: DESKTOP STATS CARD ICON COLORS ========== */
+    /* Purpose: Apply color-coded icons for different stat types on desktop */
+    .stats-card:nth-child(1) .stats-card-icon {
+        /* Function: Green background for first stat (e.g., active documents) */
+        background: #e6ffe6;
+        color: #27ae60;
+    }
+
+    .stats-card:nth-child(2) .stats-card-icon {
+        /* Function: Grey background for second stat (e.g., archived documents) */
+        background: #f0f0f0;
+        color: #555555;
+    }
+
+    .stats-card:nth-child(3) .stats-card-icon {
+        /* Function: Green background for third stat (e.g., shared documents) */
+        background: #e6ffe6;
+        color: #27ae60;
+    }
+
+    .stats-card:nth-child(4) .stats-card-icon {
+        /* Function: Red background for fourth stat (e.g., pending/overdue items) */
+        background: #ffebee;
+        color: #d32f2f;
+    }
+
+    .stats-number {
+        /* Function: Larger stat number for desktop readability */
+        font-size: 16px;
+    }
+
+    .stats-label {
+        /* Function: Optimized label size for desktop stats cards */
+        font-size: 11px;
+    }
+
+    .stats-card-badge {
+        /* Function: Position badge absolutely in top-right corner of stats card */
+        font-size: 9px;
+        padding: 4px 8px;
+        max-width: 70px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        position: absolute !important;
+        top: 8px;
+        right: 8px;
+    }
+
+    .stats-card-badge--red {
+        /* Function: Ensure red badge is positioned in top-right corner */
+        top: 8px !important;
+        right: 8px !important;
+        transform: none !important;
+    }
+
+    /* ========== FUNCTION: DESKTOP DOCUMENT GRID ========== */
+    /* Purpose: Display documents in 4-column grid on desktop */
+    .doc-grid {
+        /* Function: 4-column grid layout for maximum document display on desktop */
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    /* ========== FUNCTION: DESKTOP SIDEBAR ========== */
+    /* Purpose: Set wider sidebar width for desktop */
+    .sidebar {
+        /* Function: Wider sidebar on desktop for better navigation visibility */
+        width: 230px;
+    }
+
+    .sidebar-toggle {
+        /* Function: Hide sidebar toggle button on desktop (always visible) */
+        display: none !important;
+    }
+}

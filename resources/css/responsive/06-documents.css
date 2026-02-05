@@ -1,0 +1,112 @@
+/* ========== DOCUMENT GRID & CARDS COMPONENT STYLES ========== */
+/* Document display in grid format with cards, icons, and metadata */
+
+/* ===== MOBILE FIRST: BASE STYLES (320px - 768px) ===== */
+@media screen and (max-width: 768px) {
+    /* ========== FUNCTION: DOCUMENT GRID CONTAINER ========== */
+    /* Purpose: Display documents in responsive 2-column grid on mobile */
+    .doc-grid {
+        /* Function: Create 2-column grid layout for document cards */
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    /* ========== FUNCTION: DOCUMENT CARD STYLING ========== */
+    /* Purpose: Style individual document card appearance and spacing */
+    .doc {
+        /* Function: Add padding to document card container */
+        padding: 10px;
+    }
+
+    .doc span {
+        /* Function: Size document icon/emoji display */
+        font-size: 28px;
+    }
+
+    .doc p {
+        /* Function: Style document name/title text */
+        font-size: 13px;
+        margin-top: 6px;
+    }
+
+    .doc small {
+        /* Function: Display document metadata (date, size) in smaller text */
+        font-size: 10px;
+    }
+
+    .doc-star-btn {
+        /* Function: Create favorite/star button on document card */
+        width: 26px;
+        height: 26px;
+        font-size: 12px;
+    }
+
+    .file-pdf-icon,
+    .file-docx-icon,
+    .file-excel-icon {
+        /* Function: Size file type icons consistently */
+        font-size: 28px;
+    }
+
+    /* ========== FUNCTION: VIEW TOGGLE BUTTONS ========== */
+    /* Purpose: Allow user to switch between grid and list view */
+    .view-toggle {
+        /* Function: Space view toggle buttons horizontally */
+        gap: 6px;
+    }
+
+    .view-toggle-btn {
+        /* Function: Size view toggle button elements */
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+    }
+}
+
+/* ===== TABLET: MEDIUM SCREENS (768px - 900px) ===== */
+@media screen and (min-width: 769px) and (max-width: 900px) {
+    /* ========== FUNCTION: TABLET DOCUMENT GRID ========== */
+    /* Purpose: Display 3-column document grid on tablet */
+    .doc-grid {
+        /* Function: 3-column grid layout for documents on tablet */
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+}
+
+/* ===== EXTRA SMALL: COMPACT MOBILE (Below 500px) ===== */
+@media screen and (max-width: 500px) {
+    /* ========== FUNCTION: COMPACT MOBILE DOCUMENT CARDS ========== */
+    /* Purpose: Optimize document card display for very small screens */
+    .doc {
+        /* Function: Minimal padding on document cards for compact screens */
+        padding: 8px;
+    }
+
+    .doc span {
+        /* Function: Smaller icons on compact screens */
+        font-size: 24px;
+    }
+
+    .doc p {
+        /* Function: Smaller document name text on compact screens */
+        font-size: 12px;
+        margin-top: 4px;
+    }
+
+    .doc small {
+        /* Function: Smaller metadata text on compact screens */
+        font-size: 9px;
+    }
+}
+
+/* ===== DESKTOP: LARGE SCREENS (900px and up) ===== */
+@media screen and (min-width: 901px) {
+    /* ========== FUNCTION: DESKTOP DOCUMENT GRID ========== */
+    /* Purpose: Display documents in 4-column grid on desktop */
+    .doc-grid {
+        /* Function: 4-column grid layout for maximum document display on desktop */
+        grid-template-columns: repeat(4, 1fr);
+    }
+}

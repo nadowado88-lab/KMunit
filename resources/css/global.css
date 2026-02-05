@@ -1,0 +1,144 @@
+/* ================================
+   GLOBAL RESET
+================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ================================
+   ROOT VARIABLES (GLOBAL)
+================================ */
+:root {
+    /* Primary Colors */
+    --primary-color: #3498db;
+    --primary-dark: #2980b9;
+    --primary-light: #5dade2;
+    --primary-lighter: #f0f8ff;
+    
+    /* Secondary Colors */
+    --secondary-color: #2c3e50;
+    --secondary-light: #34495e;
+    
+    /* Accent Colors */
+    --accent-blue: #007bff;
+    --accent-yellow: #ffc107;
+    --accent-yellow-light: #fff3cd;
+    --accent-yellow-pale: #fffbf0;
+    --accent-red: #d32f2f;
+    --accent-red-dark: #b71c1c;
+    --accent-red-light: #ffebee;
+    --accent-red-pale: #ffe6e6;
+    --accent-green: #27ae60;
+    --accent-green-light: #e6ffe6;
+    --accent-pink: #d63384;
+    --accent-pink-light: #ffe6f0;
+    
+    /* Neutral Colors */
+    --white: #ffffff;
+    --black: #000000;
+    --gray-900: #0f172a;
+    --gray-800: #1e293b;
+    --gray-700: #333333;
+    --gray-600: #555555;
+    --gray-500: #666666;
+    --gray-400: #777777;
+    --gray-300: #888888;
+    --gray-200: #999999;
+    --gray-100: #dddddd;
+    --gray-50: #f0f0f0;
+    
+    /* Special Colors */
+    --bg-color: #f8fafc;
+    --text-color: #0f172a;
+    --text-secondary: #666666;
+    --text-muted: #888888;
+    --shadow: rgba(0, 0, 0, 0.05);
+    --shadow-md: rgba(0, 0, 0, 0.15);
+    --shadow-lg: rgba(0, 0, 0, 0.3);
+    
+    /* Overlay & Transparency */
+    --overlay-dark: rgba(0, 0, 0, 0.5);
+    --overlay-gradient: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.3) 100%);
+    --transparent-white: rgba(255, 255, 255, 0.9);
+    
+    /* Icon Colors */
+    --icon-blue: rgba(52, 59, 255, 0.136);
+    --icon-blue-dark: #0a57ff;
+    --icon-gray: rgba(190, 190, 190, 0.185);
+    --icon-gray-dark: #525252;
+    --icon-red: rgba(255, 0, 0, 0.185);
+    --icon-green: rgba(39, 174, 96, 0.185);
+    
+    /* Button Shadows */
+    --shadow-blue: rgba(52, 152, 219, 0.3);
+    --shadow-yellow: rgba(255, 193, 7, 0.4);
+    --shadow-yellow-hover: rgba(255, 193, 7, 0.2);
+    
+    /* Spacing & Border Radius */
+    --border-radius: 8px;
+    --border-radius-lg: 12px;
+    --border-radius-sm: 5px;
+    --border-radius-xl: 10px;
+    --border-radius-full: 50%;
+}
+
+/* ================================
+   GLOBAL BODY STYLES
+================================ */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* ================================
+   GLOBAL LINKS
+================================ */
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ================================
+   GLOBAL BUTTONS
+================================ */
+button {
+    padding: 10px 16px;
+    border-radius: var(--border-radius);
+    border: none;
+    background-color: var(--primary-color);
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* ================================
+   GLOBAL CONTAINER
+================================ */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 16px;
+}
+
+/* ================================
+   GLOBAL UTILITIES
+================================ */
+.text-center {
+    text-align: center;
+}
+
+.mt-2 { margin-top: 8px; }
+.mt-4 { margin-top: 16px; }
+.mb-4 { margin-bottom: 16px; }

@@ -1,0 +1,45 @@
+/* ========== MAIN CONTENT AREA STYLES ========== */
+/* Main content container and documents section styling */
+
+/* ===== MOBILE FIRST: BASE STYLES (320px - 768px) ===== */
+@media screen and (max-width: 768px) {
+    /* ========== FUNCTION: MAIN CONTENT AREA ========== */
+    /* Purpose: Set padding and scrolling for document display area */
+    .main {
+        /* Function: Make main content flex to fill remaining space */
+        flex: 1;
+        padding: 10px;
+        overflow-y: auto;
+    }
+
+    .documents {
+        /* Function: Add padding to documents container section */
+        padding: 12px;
+    }
+
+    .documents h2 {
+        /* Function: Style documents section title */
+        font-size: 18px;
+        margin-bottom: 12px;
+    }
+}
+
+/* ===== TABLET: MEDIUM SCREENS (768px - 900px) ===== */
+@media screen and (min-width: 769px) and (max-width: 900px) {
+    /* ========== FUNCTION: TABLET MAIN CONTENT ========== */
+    /* Purpose: Adjust padding for tablet screen proportions */
+    .main {
+        /* Function: Add more padding to main content on tablet */
+        padding: 15px;
+    }
+}
+
+/* ===== EXTRA SMALL: COMPACT MOBILE (Below 500px) ===== */
+@media screen and (max-width: 500px) {
+    /* ========== FUNCTION: COMPACT MOBILE HEADERS ========== */
+    /* Purpose: Reduce header sizes for very small screens */
+    .documents h2 {
+        /* Function: Smaller heading for documents section on compact mobile */
+        font-size: 16px;
+    }
+}

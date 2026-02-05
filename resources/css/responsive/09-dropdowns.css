@@ -1,0 +1,41 @@
+/* ========== DROPDOWN MENU COMPONENT STYLES ========== */
+/* Dropdown menus with action items and icons */
+
+/* ===== MOBILE FIRST: BASE STYLES (320px - 768px) ===== */
+@media screen and (max-width: 768px) {
+    /* ========== FUNCTION: DROPDOWN MENU STYLING ========== */
+    /* Purpose: Style more-actions dropdown menu and items */
+    .more-actions-dropdown {
+        /* Function: Set minimum width and font size for dropdown menu */
+        min-width: 180px;
+        font-size: 12px;
+    }
+
+    .more-action-item {
+        /* Function: Style individual dropdown menu items with padding */
+        padding: 6px 8px;
+        font-size: 12px;
+    }
+
+    .more-action-item i {
+        /* Function: Size icons within dropdown menu items */
+        font-size: 13px;
+    }
+}
+
+/* ===== EXTRA SMALL: COMPACT MOBILE (Below 500px) ===== */
+@media screen and (max-width: 500px) {
+    /* ========== FUNCTION: COMPACT MOBILE DROPDOWNS ========== */
+    /* Purpose: Adjust dropdown menu size for compact screens */
+    .more-actions-dropdown {
+        /* Function: Narrower dropdown menu on compact screens */
+        min-width: 160px;
+        font-size: 11px;
+    }
+
+    .more-action-item {
+        /* Function: Smaller dropdown items on compact screens */
+        padding: 5px 8px;
+        font-size: 11px;
+    }
+}

@@ -1,0 +1,270 @@
+/* ========== STATS CARDS COMPONENT STYLES ========== */
+/* Statistics cards with icon, number, label, and status badge */
+
+/* ===== MOBILE FIRST: BASE STYLES (320px - 768px) ===== */
+@media screen and (max-width: 768px) {
+    /* ========== FUNCTION: STATS CARDS CONTAINER ========== */
+    /* Purpose: Display stats in single column layout on mobile */
+    .top-cards {
+        /* Function: Create single-column grid for stats cards on mobile */
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 6px;
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    /* ========== FUNCTION: STATS CARD TYPOGRAPHY RESET ========== */
+    /* Purpose: Normalize text sizes within stats cards for consistent rendering */
+    .stats-card p,
+    .stats-card span,
+    .stats-card h3 {
+        /* Function: Reset typography to inherit parent sizes instead of defaults */
+        font-size: inherit;
+        font-weight: inherit;
+    }
+
+    /* ========== FUNCTION: STATS CARD MAIN LAYOUT ========== */
+    /* Purpose: Create horizontal row layout for stats card content */
+    .stats-card {
+        /* Function: Arrange icon, text, and badge horizontally in single row */
+        display: flex;
+        align-items: center;
+        padding: 12px 14px;
+        width: 100%;
+        min-height: 64px;
+        box-sizing: border-box;
+        position: relative;
+        gap: 12px;
+    }
+
+    /* ========== FUNCTION: STATS CARD ICON STYLING ========== */
+    /* Purpose: Size and style the icon container on left side of card */
+    .stats-card-icon {
+        /* Function: Create square icon container with background color */
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background: var(--gray-100);
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+    /* ========== FUNCTION: STATS CARD TEXT CONTAINER ========== */
+    /* Purpose: Arrange number and label text in middle of card */
+    .stats-card-middle {
+        /* Function: Stack stat number and label vertically */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0;
+        min-width: 0;
+        flex: 1;
+    }
+
+    .stats-number {
+        /* Function: Display main stat number prominently */
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.2;
+        margin: 0;
+    }
+
+    .stats-unit {
+        /* Function: Show unit of measurement next to number */
+        font-size: 10px;
+        font-weight: 600;
+        margin-left: 2px;
+    }
+
+    .stats-label {
+        /* Function: Display descriptive label with text truncation */
+        font-size: 11px;
+        font-weight: 400;
+        color: var(--gray-400);
+        line-height: 1.2;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin: 0;
+    }
+
+    /* ========== FUNCTION: STATS CARD BADGE STYLING ========== */
+    /* Purpose: Show status badge on right side of stats card */
+    .stats-card-badge {
+        /* Function: Create small badge label with truncation handling */
+        font-size: 8px;
+        padding: 4px 8px;
+        border-radius: 12px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        max-width: 70px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .stats-card-badge--green {
+        /* Function: Color badge green for positive/success status */
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .stats-card-badge--grey {
+        /* Function: Color badge grey for neutral status */
+        background: #e2e3e5;
+        color: #383d41;
+    }
+
+    .stats-card-badge--red {
+        /* Function: Color badge red for negative/warning status */
+        background: #f8d7da;
+        color: #721c24;
+    }
+}
+
+/* ===== TABLET: MEDIUM SCREENS (768px - 900px) ===== */
+@media screen and (min-width: 769px) and (max-width: 900px) {
+    /* ========== FUNCTION: TABLET STATS CARDS LAYOUT ========== */
+    /* Purpose: Display stats in 2-column grid on tablet */
+    .top-cards {
+        /* Function: 2-column grid for stats on tablet (vs 1 on mobile, 4 on desktop) */
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats-card {
+        /* Function: Adjust spacing for tablet screen size */
+        min-height: 62px;
+        padding: 10px 12px;
+        position: relative;
+    }
+
+    .stats-card-icon {
+        /* Function: Slightly smaller icons for tablet display */
+        width: 42px;
+        height: 42px;
+        font-size: 17px;
+    }
+
+    .stats-number {
+        /* Function: Scale number font for tablet view */
+        font-size: 15px;
+    }
+
+    .stats-label {
+        /* Function: Adjust label font size for tablet */
+        font-size: 10px;
+    }
+
+    .stats-card-badge {
+        /* Function: Adjust badge sizing for tablet view */
+        font-size: 8px;
+        padding: 3px 6px;
+    }
+}
+
+/* ===== EXTRA SMALL: COMPACT MOBILE (Below 500px) ===== */
+@media screen and (max-width: 500px) {
+    /* ========== FUNCTION: COMPACT MOBILE STATS CARDS ========== */
+    /* Purpose: Reduce stats card text sizes for compact screens */
+    .stats-number {
+        /* Function: Smaller stat number on extra small devices */
+        font-size: 13px;
+    }
+
+    .stats-label {
+        /* Function: Smaller label text on extra small devices */
+        font-size: 10px;
+    }
+
+    .stats-card-badge {
+        /* Function: Minimal badge size for compact screens with max-width */
+        font-size: 7px;
+        padding: 2px 4px;
+        max-width: 50px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+/* ===== DESKTOP: LARGE SCREENS (900px and up) ===== */
+@media screen and (min-width: 901px) {
+    /* ========== FUNCTION: DESKTOP STATS CARDS LAYOUT ========== */
+    /* Purpose: Display stats in 4-column grid on desktop */
+    .top-cards {
+        /* Function: 4-column grid layout for stats cards on desktop for maximum visibility */
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stats-card {
+        /* Function: Larger stats card with CSS grid positioning for desktop */
+        grid-template-columns: auto 1fr auto;
+        min-height: 68px;
+        padding: 12px 14px;
+        position: relative;
+    }
+
+    .stats-card-icon {
+        /* Function: Larger icons with colored backgrounds for desktop view */
+        width: 46px;
+        height: 46px;
+        font-size: 19px;
+    }
+
+    /* ========== FUNCTION: DESKTOP STATS CARD ICON COLORS ========== */
+    /* Purpose: Apply color-coded icons for different stat types on desktop */
+    .stats-card:nth-child(1) .stats-card-icon {
+        /* Function: Green background for first stat (e.g., active documents) */
+        background: #e6ffe6;
+        color: #27ae60;
+    }
+
+    .stats-card:nth-child(2) .stats-card-icon {
+        /* Function: Grey background for second stat (e.g., archived documents) */
+        background: #f0f0f0;
+        color: #555555;
+    }
+
+    .stats-card:nth-child(3) .stats-card-icon {
+        /* Function: Green background for third stat (e.g., shared documents) */
+        background: #e6ffe6;
+        color: #27ae60;
+    }
+
+    .stats-card:nth-child(4) .stats-card-icon {
+        /* Function: Red background for fourth stat (e.g., pending/overdue items) */
+        background: #ffebee;
+        color: #d32f2f;
+    }
+
+    .stats-number {
+        /* Function: Larger stat number for desktop readability */
+        font-size: 16px;
+    }
+
+    .stats-label {
+        /* Function: Optimized label size for desktop stats cards */
+        font-size: 11px;
+    }
+
+    .stats-card-badge {
+        /* Function: Position badge absolutely in top-right corner of stats card */
+        font-size: 9px;
+        padding: 4px 8px;
+        max-width: 70px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        position: absolute !important;
+        top: 8px;
+        right: 8px;
+    }
+
+    .stats-card-badge--red {
+        /* Function: Ensure red badge is positioned in top-right corner */
+        top: 8px !important;
+        right: 8px !important;
+        transform: none !important;
+    }
+}

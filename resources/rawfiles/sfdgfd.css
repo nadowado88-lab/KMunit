@@ -1,0 +1,886 @@
+/* ===== GLOBAL STYLES ===== */
+/* Reset default browser styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Page background color */
+body {
+    background-color: #f4f6f8;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+/* ===== SIDEBAR SECTION ===== */
+/* Left sidebar navigation area */
+.sidebar {
+    width: 230px;
+    background: #ffffff;
+    padding: 20px;
+    border-right: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.sidebar h2 {
+    margin-bottom: 5px;
+    color: #2c3e50;
+}
+
+/* Sidebar subtitle (Document Manager) */
+.sidebar .subtitle {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 20px;
+}
+
+.sidebar button {
+    width: 100%;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 5px;
+    margin-bottom: 5px;
+    cursor: pointer;
+}
+
+.sidebar .upload-btn {
+    background: #3498db;
+    color: white;
+}
+
+/* Navigation buttons (All Documents, Recent, Starred, Trash, Folders) */
+.sidebar .nav-btn {
+    background: transparent;
+    color: #555;
+    text-align: left;
+    border: none;
+    transition: all 0.3s;
+}
+
+.sidebar .nav-btn:hover {
+    background: #e0e0e0;
+    border-radius: 5px;
+}
+
+.sidebar .nav-btn.active {
+    background: #3498db;
+    color: white;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.sidebar .folder-label {
+    padding: 5px 10px;
+    margin: 8px 0 5px 0;
+    font-weight: bold;
+    color: #2c3e50;
+    font-size: 12px;
+}
+
+/* Navigation container - grows to fill space */
+.sidebar-nav {
+    flex: 1;
+}
+
+/* Bottom section of sidebar with settings button */
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+}
+
+.sidebar .settings-btn {
+    background: #f0f0f0;
+    color: #555;
+    text-align: center;
+    border: 1px solid #ddd;
+    transition: all 0.3s;
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+.sidebar .settings-btn:hover {
+    background: #e0e0e0;
+}
+
+/* ===== MAIN CONTENT AREA ===== */
+/* Right side main content container */
+.main {
+    flex: 1;
+    padding: 20px;
+}
+
+/* ===== STATISTICS CARDS SECTION ===== */
+/* Statistics cards grid layout (4 columns) */
+.top-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.card h3 {
+    font-size: 14px;
+    color: #888;
+}
+
+.card p {
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* ===== DOCUMENT LIST & GRID SECTION ===== */
+/* Documents container */
+.documents {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.documents h2 {
+    margin-bottom: 15px;
+}
+
+/* Document grid layout (4 columns) */
+.doc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    transition: all 0.3s ease;
+}
+
+/* List view layout */
+.doc-grid.list-view {
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+.doc-grid.list-view .doc {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    padding: 12px 15px !important;
+    min-height: 60px;
+    flex-wrap: nowrap;
+}
+
+.doc-grid.list-view .doc span {
+    font-size: 20px;
+    margin-right: 15px;
+    min-width: 30px;
+    text-align: center;
+}
+
+.doc-grid.list-view .doc p {
+    margin: 0 !important;
+    flex: 1;
+    font-weight: 500;
+    min-width: 150px;
+}
+
+.doc-grid.list-view .doc small {
+    margin-left: 15px;
+    margin-right: 15px;
+    color: #888;
+    font-size: 12px;
+    min-width: 100px;
+    text-align: right;
+}
+
+.doc-grid.list-view .doc-overlay {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    padding: 0;
+    height: auto;
+}
+
+.doc-grid.list-view .doc-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    opacity: 1 !important;
+    position: static;
+}
+
+.doc-grid.list-view .doc-star-btn {
+    position: static;
+    margin-right: 10px;
+    transform: none;
+}
+
+/* Hidden document class for filtering - must override list-view display */
+.doc-grid .doc.hidden {
+    display: none !important;
+}
+
+/* View toggle buttons */
+.view-toggle {
+    display: flex;
+    gap: 8px;
+}
+
+.view-toggle-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    transition: all 0.2s ease;
+    font-size: 18px;
+}
+
+.view-toggle-btn:hover {
+    border-color: #999;
+    color: #333;
+    background: #f9f9f9;
+}
+
+.view-toggle-btn.active {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.doc {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    position: relative;
+    cursor: pointer;
+    overflow: visible;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.doc.starred {
+    border-color: #ffc107;
+    background-color: #fffbf0;
+    box-shadow: 0 0 0 2px rgba(255, 193, 7, 0.2);
+}
+
+.doc:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Star button positioned at top right of document card */
+.doc-star-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(200, 200, 200, 0.3);
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #999;
+    font-size: 16px;
+    transition: all 0.2s ease;
+    z-index: 100;
+    pointer-events: auto;
+    padding: 0;
+}
+
+.doc-star-btn:hover {
+    background: rgba(200, 200, 200, 0.5);
+    transform: scale(1.1);
+}
+
+.doc-star-btn.starred {
+    background: #ffc107;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(255, 193, 7, 0.4);
+}
+
+.doc span {
+    font-size: 40px;
+}
+
+.doc p {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.doc small {
+    color: #777;
+}
+
+/* Overlay that appears on document hover with action buttons */
+.doc-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.3) 100%);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    border-radius: 8px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    padding-bottom: 15px;
+    pointer-events: none;
+}
+
+.doc:hover .doc-overlay {
+    display: none;
+    opacity: 0;
+}
+
+.doc-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Individual action button styling */
+.action-btn {
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 10px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #2c3e50;
+    font-size: 12px;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.action-btn:hover {
+    background: #ffffff;
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.action-btn i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===== TOP BAR SECTION ===== */
+/* Search and filter bar at top of main content */
+.top-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    justify-content: space-between;
+}
+
+.top-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Search input and filter dropdown styling */
+.top-bar input,
+.top-bar select {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.top-bar input {
+    width: 260px;
+}
+
+.filter {
+    background-color: #ffffff;
+    cursor: pointer;
+}
+
+/* Right side of top bar (notification and user profile buttons) */
+.top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.top-bar button {
+    padding: 8px 16px;
+    background: white;
+    color: #555;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.top-bar button:hover {
+    background: #f0f0f0;
+    border-color: #ccc;
+}
+
+.top-bar .round-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+/* Notification bell button - orange background */
+.top-bar .notification-btn {
+    background: #fff3cd;
+    border-color: #ffc107;
+}
+
+/* User profile button - blue background */
+.top-bar .login-btn {
+    background: #3498db;
+    color: white;
+    border-color: #3498db;
+}
+
+.top-bar .login-btn:hover {
+    background: #2980b9;
+}
+
+/* ===== STATISTICS CARDS STYLING ===== */
+/* Individual statistics card with icon, number, and label */
+.stats-card {
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 16px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.stats-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+
+.stats-card > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    position: relative;
+}
+
+.stats-card span {
+    font-size: 34px;
+    line-height: 1;
+}
+
+.stats-card p {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.stats-card small {
+    display: block;
+    color: #777;
+    font-size: 13px;
+}
+
+@media (max-width: 900px) {
+    .top-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile view - 1 column for stats cards */
+@media (max-width: 520px) {
+    .top-cards {
+        grid-template-columns: 1fr;
+    }
+    .stats-card {
+        padding: 12px;
+    }
+}
+
+/* ===== MODAL DIALOG STYLES ===== */
+/* Semi-transparent background overlay for all modals */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: rgb(255, 0, 0);
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    animation: slideIn 300ms ease;
+}
+
+/* Modal entrance animation - slide down fade in */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Modal header - title and close button */
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px;
+    border-bottom: 1px solid #ddd;
+    gap: 15px;
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 18px;
+}
+
+.modal-header small {
+    display: block;
+    color: #999;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+/* Close button (X) styling */
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #999;
+    transition: color 0.2s;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.modal-close:hover {
+    color: #333;
+}
+
+/* Modal body - content area */
+.modal-body {
+    padding: 20px;
+}
+
+/* Upload drag-and-drop zone styling */
+.drop-zone {
+    border: 2px dashed #3498db;
+    border-radius: 10px;
+    padding: 40px 20px;
+    text-align: center;
+    background: #f0f8ff;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.drop-zone:hover {
+    border-color: #2980b9;
+    background: #e6f2ff;
+}
+
+.drop-zone.drag-over {
+    border-color: #2980b9;
+    background: #e6f2ff;
+    transform: scale(1.02);
+}
+
+.drop-icon {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+/* Drop zone heading */
+.drop-zone h4 {
+    margin: 10px 0 5px;
+    color: #2c3e50;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.drop-zone p {
+    color: #777;
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+/* Browse files button styling */
+.btn-browse {
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 10px;
+}
+
+.btn-browse:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+.drop-zone-text {
+    margin-bottom: 10px;
+    color: #555;
+    font-size: 13px;
+
+}
+
+/* ===== FILE TYPE BADGES SECTION ===== */
+/* Container for supported file type badges */
+.file-types {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 8px;
+}
+
+.file-types-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin: 0 0 10px;
+}
+
+/* Container for file type badges */
+.file-type-list {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Individual file type badge styling */
+.file-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* PDF file type badge - red */
+.pdf-badge {
+    background: #ffe6e6;
+    color: #c0392b;
+}
+
+/* Word document badge - blue */
+.doc-badge {
+    background: #e6f3ff;
+    color: #2980b9;
+}
+
+/* Excel spreadsheet badge - green */
+.excel-badge {
+    background: #e6ffe6;
+    color: #27ae60;
+}
+
+/* Image file badge - pink */
+.img-badge {
+    background: #ffe6f0;
+    color: #d63384;
+}
+
+/* ===== MODAL ACTION BUTTONS ===== */
+/* Container for modal action buttons */
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+}
+
+/* Cancel and upload button styling */
+.btn-cancel,
+.btn-upload {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+/* Cancel button styling */
+.btn-cancel {
+    background: #f0f0f0;
+    color: #555;
+    border: 1px solid #ddd;
+}
+
+.btn-cancel:hover {
+    background: #e0e0e0;
+}
+
+/* Upload button styling */
+.btn-upload {
+    background: #3498db;
+    color: white;
+}
+
+.btn-upload:hover {
+    background: #2980b9;
+}
+
+/* ===== DOCUMENT ICON COLORS ===== */
+/* PDF file icon color - red */
+.file-pdf-icon {
+    color: #e74c3c;
+    font-size: 40px;
+}
+
+/* Word document icon color - blue */
+.file-docx-icon {
+    color: #2980b9;
+    font-size: 40px;
+}
+
+/* Excel spreadsheet icon color - green */
+.file-excel-icon {
+    color: #27ae60;
+    font-size: 40px;
+}
+
+/* ===== STATISTICS CARD ICONS ===== */
+/* Icon background container in stats card */
+.stats-card-icon {
+    background: rgba(52, 59, 255, 0.136);
+    border-radius: 15px;
+    padding: 8px 10px;
+    display: inline-block;
+    color: #0a57ff;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+/* Grey badge for stats card (e.g., "of 50 GB") */
+.stats-card-icon-grey {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(190, 190, 190, 0.185);
+    border-radius: 15px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #525252;
+    white-space: nowrap;
+}
+
+.stats-card-icon-grey p {
+    margin: 0;
+    font-size: 11px;
+}
+
+/* Red badge for stats card (e.g., "2 expiring soon") */
+.stats-card-icon-red {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(255, 0, 0, 0.185);
+    border-radius: 15px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #ff0000;
+    white-space: nowrap;
+}
+
+.stats-card-icon-red p {
+    margin: 0;
+    font-size: 11px;
+}
+
+/* Green badge for stats card (e.g., "+12%", "+ 3 this week") */
+.stats-card-icon-green {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(39, 255, 93, 0.185);
+    border-radius: 15px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #05be3a;
+    white-space: nowrap;
+}
+
+.stats-card-icon-green p {
+    margin: 0;
+    font-size: 11px;
+}

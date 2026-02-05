@@ -1,0 +1,112 @@
+/* ===== STATISTICS CARDS SECTION ===== */
+/* Container for all statistics cards */
+.top-cards {
+    display: grid;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/* ===== STATISTICS CARD STYLES ===== */
+/* Base stat card - responsive layout handled in responsive.css */
+.stats-card {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: 8px;
+    box-shadow: 0 2px 5px var(--shadow);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.stats-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px var(--shadow-md);
+}
+
+/* Icon container - fixed size box */
+.stats-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--gray-100);
+    flex-shrink: 0;
+}
+
+/* Content wrapper - middle section with number and label */
+.stats-card-middle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
+
+/* Main number value */
+.stats-number {
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0;
+}
+
+/* Unit text (e.g., "GB") */
+.stats-unit {
+    font-weight: 600;
+    margin-left: 2px;
+    display: inline;
+}
+
+/* Label/description text */
+.stats-label {
+    font-weight: 400;
+    color: var(--gray-400);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0;
+}
+
+/* Badge/tag on the right side */
+.stats-card-badge {
+    border-radius: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    position: static !important;
+}
+
+/* Green badge variant */
+.stats-card-badge--green {
+    background: #d4edda;
+    color: #155724;
+}
+
+/* Gray badge variant */
+.stats-card-badge--grey {
+    background: #e2e3e5;
+    color: #383d41;
+}
+
+/* Red badge variant */
+.stats-card-badge--red {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* ===== LEGACY FALLBACK STYLES ===== */
+/* For backward compatibility with .card class */
+.card {
+    background: var(--white);
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px var(--shadow);
+}
+
+.card h3 {
+    font-size: 14px;
+    color: var(--gray-300);
+    margin: 0;
+}
+
+.card p {
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 5px;
+}

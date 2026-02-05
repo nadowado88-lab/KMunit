@@ -1,0 +1,49 @@
+/* ===== BUTTON STYLES ===== */
+/* Cancel and modal action button styling */
+.btn-cancel,
+.btn-primary,
+.btn-upload,
+.btn-delete {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 10px;
+    margin-right: 10px;
+}
+
+/* Cancel button styling */
+.btn-cancel {
+    background: var(--gray-50);
+    color: var(--text-secondary);
+    border: 1px solid var(--gray-100);
+}
+
+.btn-cancel:hover {
+    background: var(--gray-100);
+}
+
+/* Primary/Upload button styling */
+.btn-primary,
+.btn-upload {
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+.btn-primary:hover,
+.btn-upload:hover {
+    background: var(--primary-dark);
+}
+
+/* Delete button styling */
+.btn-delete {
+    background: var(--accent-red);
+    color: var(--white);
+}
+
+.btn-delete:hover {
+    background: var(--accent-red-dark);
+}

@@ -1,0 +1,209 @@
+/* ========== SIDEBAR COMPONENT STYLES ========== */
+/* All sidebar-related styles including header, navigation, and bottom section */
+
+/* ===== MOBILE FIRST: BASE STYLES (320px - 768px) ===== */
+@media screen and (max-width: 768px) {
+    /* ========== FUNCTION: SIDEBAR CONTAINER & LAYOUT ========== */
+    /* Purpose: Make sidebar full-width on mobile with collapsible feature */
+    .sidebar {
+        /* Function: Full-width sidebar on mobile devices */
+        width: 100%;
+        height: auto;
+        padding: 15px;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+        display: block;
+        overflow: visible;
+        transition: max-height 0.3s ease;
+        max-height: none;
+        position: relative;
+        z-index: 100;
+        border-radius: 12px;
+    }
+
+    .sidebar.collapsed {
+        /* Function: Collapse sidebar to minimal height when toggled */
+        max-height: 95px;
+        padding: 10px;
+    }
+
+    .sidebar.collapsed .sidebar-nav,
+    .sidebar.collapsed .sidebar-bottom,
+    .sidebar.collapsed .subtitle,
+    .sidebar.collapsed .upload-btn {
+        /* Function: Hide sidebar content when collapsed state is active */
+        display: none;
+    }
+
+    /* ========== FUNCTION: SIDEBAR HEADER & TOP CONTROLS ========== */
+    /* Purpose: Arrange sidebar header with notification and account buttons */
+    .sidebar-header {
+        /* Function: Layout header with space between title and buttons */
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        width: 100%;
+    }
+
+    .sidebar-header .top-bar-right {
+        /* Function: Position notification, account buttons and toggle together */
+        display: flex !important;
+        width: auto;
+        gap: 4px;
+        align-items: center;
+    }
+
+    .sidebar-header .round-btn {
+        /* Function: Create circular button elements for header actions */
+        width: 28px;
+        height: 28px;
+        padding: 0 !important;
+        font-size: 14px;
+        border-radius: 50%;
+        border: 1px solid var(--gray-100);
+        background: var(--white);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+    }
+
+    .sidebar-header .notification-btn {
+        /* Function: Style notification button with yellow accent color */
+        background: var(--accent-yellow-light);
+        border-color: var(--accent-yellow);
+        color: orange;
+    }
+
+    .sidebar-header .notification-btn:hover {
+        /* Function: Highlight notification button on hover */
+        background: var(--accent-yellow);
+    }
+
+    .sidebar-header .account-btn {
+        /* Function: Style account button with primary color */
+        background: var(--primary-color);
+        border-color: var(--primary-color);
+        color: var(--white);
+    }
+
+    .sidebar-header .account-btn:hover {
+        /* Function: Highlight account button on hover with darker shade */
+        background: var(--primary-dark);
+    }
+
+    .sidebar-header .sidebar-toggle {
+        /* Function: Show sidebar toggle in mobile view */
+        display: flex !important;
+        width: 28px;
+        height: 28px;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* ========== FUNCTION: SIDEBAR TEXT & TYPOGRAPHY ========== */
+    /* Purpose: Control text sizing and spacing in sidebar sections */
+    .sidebar h2 {
+        /* Function: Sidebar title sizing for mobile display */
+        font-size: 16px;
+        margin-right: 0;
+        margin-bottom: 10px;
+        white-space: normal;
+        flex: 1;
+    }
+
+    .sidebar .subtitle {
+        /* Function: Display descriptive subtitle text in sidebar */
+        display: block;
+        font-size: 12px;
+        color: #888;
+        margin-bottom: 10px;
+    }
+
+    .sidebar .upload-btn {
+        /* Function: Add spacing below upload button in sidebar */
+        margin-bottom: 10px;
+    }
+
+    /* ========== FUNCTION: SIDEBAR NAVIGATION LAYOUT ========== */
+    /* Purpose: Arrange navigation items vertically in mobile view */
+    .sidebar-nav {
+        /* Function: Stack navigation buttons vertically with spacing */
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+        padding: 8px 0;
+        margin: 0;
+        overflow-x: visible;
+        flex: none;
+    }
+
+    .sidebar .nav-btn {
+        /* Function: Style navigation buttons for mobile - full width */
+        padding: 8px 12px;
+        font-size: 13px;
+        width: 100%;
+        white-space: nowrap;
+        margin-bottom: 0;
+    }
+
+    /* ========== FUNCTION: SIDEBAR BOTTOM SECTION ========== */
+    /* Purpose: Position settings button at bottom of sidebar */
+    .sidebar-bottom {
+        /* Function: Create bottom bar for sidebar with divider line */
+        width: 100%;
+        display: flex;
+        justify-content: flex-start;
+        padding-top: 10px;
+        padding-bottom: 25px;
+        border-top: 1px solid #ddd;
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    .sidebar .settings-btn {
+        /* Function: Style settings button with proper spacing and sizing */
+        padding: 3px 10px;
+        margin-bottom: 0;
+        width: auto;
+    }
+}
+
+/* ===== TABLET: MEDIUM SCREENS (768px - 900px) ===== */
+@media screen and (min-width: 769px) and (max-width: 900px) {
+    /* ========== FUNCTION: TABLET SIDEBAR ========== */
+    /* Purpose: Restore sidebar width for tablet screens */
+    .sidebar {
+        /* Function: Set wider sidebar for tablet devices */
+        width: 200px;
+        padding: 15px;
+    }
+}
+
+/* ===== EXTRA SMALL: COMPACT MOBILE (Below 500px) ===== */
+@media screen and (max-width: 500px) {
+    /* ========== FUNCTION: COMPACT MOBILE HEADERS ========== */
+    /* Purpose: Reduce header sizes for very small screens */
+    .sidebar h2 {
+        /* Function: Smaller heading for sidebar on compact mobile */
+        font-size: 14px;
+    }
+}
+
+/* ===== DESKTOP: LARGE SCREENS (900px and up) ===== */
+@media screen and (min-width: 901px) {
+    /* ========== FUNCTION: DESKTOP SIDEBAR ========== */
+    /* Purpose: Set wider sidebar width for desktop */
+    .sidebar {
+        /* Function: Wider sidebar on desktop for better navigation visibility */
+        width: 230px;
+    }
+
+    .sidebar-toggle {
+        /* Function: Hide sidebar toggle button on desktop (always visible) */
+        display: none !important;
+    }
+}

@@ -1,0 +1,97 @@
+/* ===== TOP BAR SECTION ===== */
+/* Search and filter bar at top of main content */
+.top-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    justify-content: space-between;
+    background: var(--white);
+    padding: 12px 15px;
+    border-radius: var(--border-radius-sm);
+}
+
+.top-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Search input and filter dropdown styling */
+.top-bar input,
+.top-bar select {
+    padding: 8px 12px;
+    border: 1px solid var(--gray-100);
+    border-radius: var(--border-radius-sm);
+    font-size: 14px;
+}
+
+.top-bar input {
+    width: 260px;
+}
+
+.filter {
+    background-color: var(--white);
+    cursor: pointer;
+}
+
+/* Right side of top bar (notification and user profile buttons) */
+.top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.top-bar button {
+    padding: 8px 16px;
+    background: var(--white);
+    color: var(--text-secondary);
+    border: 1px solid var(--gray-100);
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.top-bar button:hover {
+    background: var(--gray-50);
+    border-color: var(--gray-100);
+}
+
+.top-bar .round-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: var(--border-radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    border: 1px solid var(--gray-100);
+    background: var(--white);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Notification bell button - pale yellow background */
+.top-bar .notification-btn {
+    background: var(--accent-yellow-light);
+    border-color: var(--accent-yellow);
+    color: orange;
+}
+
+.top-bar .notification-btn:hover {
+    background: var(--accent-yellow);
+}
+
+/* User profile button - blue background */
+.top-bar .account-btn {
+    background: var(--primary-color);
+    color: var(--white);
+    border-color: var(--primary-color);
+}
+
+.top-bar .account-btn:hover {
+    background: var(--primary-dark);
+}

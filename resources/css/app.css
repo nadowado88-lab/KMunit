@@ -1,0 +1,70 @@
+/* ================================
+   TAILWIND SOURCE FILES
+================================ */
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* ================================
+   GLOBAL CSS (variables, reset)
+================================ */
+@import "./global.css";
+
+/* ================================
+   BASE STYLES
+================================ */
+@import "./base/reset.css";
+@import "./base/layout.css";
+
+/* ================================
+   COMPONENTS
+================================ */
+@import "./components/sidebar.css";
+@import "./components/topbar.css";
+@import "./components/stats-cards.css";
+@import "./components/documents.css";
+@import "./components/dropdowns.css";
+@import "./components/upload.css";
+
+/* ================================
+   MODALS
+================================ */
+@import "./modals/modal-base.css";
+@import "./modals/modal-upload.css";
+
+/* ================================
+   UTILITIES
+================================ */
+@import "./utilities/buttons.css";
+@import "./utilities/icons.css";
+@import "./utilities/dark-mode.css";
+
+/* ================================
+   AUTH PAGES
+================================ */
+@import "./auth/auth.css";
+
+/* ================================
+   RESPONSIVE (MODULAR)
+================================ */
+@import "./responsive/01-global.css";
+@import "./responsive/02-sidebar.css";
+@import "./responsive/03-main-content.css";
+@import "./responsive/04-topbar.css";
+@import "./responsive/05-stats-cards.css";
+@import "./responsive/06-documents.css";
+@import "./responsive/07-list-view.css";
+@import "./responsive/08-modals.css";
+@import "./responsive/09-dropdowns.css";
+@import "./responsive/10-buttons.css";
+@import "./responsive/11-upload.css";
+
+/* ================================
+   TAILWIND
+================================ */
+@import 'tailwindcss';
+
+/* ================================
+   TAILWIND THEME
+================================ */

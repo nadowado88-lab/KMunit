@@ -1,0 +1,41 @@
+/* ========== FILE UPLOAD & DROP ZONE COMPONENT STYLES ========== */
+/* Drag-and-drop upload area and file browse button */
+
+/* ===== MOBILE FIRST: BASE STYLES (320px - 768px) ===== */
+@media screen and (max-width: 768px) {
+    /* ========== FUNCTION: FILE UPLOAD DROP ZONE ========== */
+    /* Purpose: Create visible area for drag-and-drop file uploads */
+    .drop-zone {
+        /* Function: Add padding to drop zone container */
+        padding: 20px 10px;
+    }
+
+    .drop-icon {
+        /* Function: Size upload icon in drop zone */
+        font-size: 32px;
+    }
+
+    .drop-zone h4 {
+        /* Function: Style drop zone heading text */
+        font-size: 14px;
+    }
+
+    .drop-zone p {
+        /* Function: Style drop zone description text */
+        font-size: 11px;
+    }
+
+    .btn-browse {
+        /* Function: Style browse files button in drop zone */
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+
+    /* ========== FUNCTION: FILE TYPE BADGES ========== */
+    /* Purpose: Display file type indicator (PDF, DOC, etc) labels */
+    .file-type-badge {
+        /* Function: Style file type badge label */
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+}

@@ -1,0 +1,359 @@
+/* ========== AUTH PAGE STYLES ========== */
+/* Styles for login and register pages */
+
+/* ===== MOBILE FIRST: BASE STYLES (320px - 768px) ===== */
+@media screen and (max-width: 768px) {
+    /* ========== FUNCTION: AUTH PAGE CONTAINER ========== */
+    /* Purpose: Full-height authentication page layout for mobile */
+    body.auth-page {
+        /* Function: Ensure full viewport height on mobile */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 16px;
+        background-color: white;
+    }
+
+    /* ========== FUNCTION: AUTH CARD CONTAINER ========== */
+    /* Purpose: Style authentication form card for mobile */
+    .auth-card {
+        /* Function: Set card width and shadow for mobile */
+        width: 100%;
+        max-width: 100%;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        background: white;
+        overflow: hidden;
+    }
+
+    /* ========== FUNCTION: AUTH CARD HEADER ========== */
+    /* Purpose: Style header section of auth card */
+    .auth-header {
+        /* Function: Header padding and white background */
+        padding: 32px 24px;
+        background: white;
+        text-align: center;
+        color: #1f2937;
+    }
+
+    .auth-header h1 {
+        /* Function: Logo/title sizing for mobile */
+        font-size: 28px;
+        font-weight: bold;
+        margin-bottom: 8px;
+        color: #1f2937;
+    }
+
+    .auth-header p {
+        /* Function: Subtitle styling */
+        font-size: 14px;
+        opacity: 0.7;
+        color: #6b7280;
+    }
+
+    /* ========== FUNCTION: AUTH FORM CONTAINER ========== */
+    /* Purpose: Style form area with proper padding */
+    .auth-form {
+        /* Function: Add padding to form content */
+        padding: 32px;
+        background: white;
+    }
+
+    /* ========== FUNCTION: AUTH FORM FIELD ========== */
+    /* Purpose: Style input fields in authentication form */
+    .auth-input {
+        /* Function: Full-width input with border and focus states */
+        width: 100%;
+        padding: 12px 16px;
+        padding-left: 40px;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: all 0.2s ease;
+        margin-bottom: 20px;
+    }
+
+    .auth-input:focus {
+        /* Function: Highlight input on focus */
+        outline: none;
+        ring: 2px;
+        ring-color: #3b82f6;
+        border-color: transparent;
+    }
+
+    .auth-input::placeholder {
+        /* Function: Style placeholder text */
+        color: #9ca3af;
+    }
+
+    /* ========== FUNCTION: AUTH BUTTON ========== */
+    /* Purpose: Style primary action button */
+    .auth-btn {
+        /* Function: Full-width button with gradient and hover state */
+        width: 100%;
+        padding: 12px 16px;
+        background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+        color: white;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-bottom: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .auth-btn:hover {
+        /* Function: Enhance button on hover */
+        box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        transform: translateY(-2px);
+    }
+
+    .auth-btn:active {
+        /* Function: Provide feedback when clicked */
+        transform: translateY(0);
+    }
+
+    /* ========== FUNCTION: AUTH CHECKBOX & LABELS ========== */
+    /* Purpose: Style checkboxes and label text */
+    .auth-checkbox {
+        /* Function: Checkbox styling with proper spacing */
+        width: 16px;
+        height: 16px;
+        margin-right: 8px;
+        cursor: pointer;
+        accent-color: #3b82f6;
+    }
+
+    .auth-label {
+        /* Function: Form label styling */
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 8px;
+    }
+
+    /* ========== FUNCTION: AUTH DIVIDER ========== */
+    /* Purpose: Separate sections in auth form */
+    .auth-divider {
+        /* Function: Visual divider with text */
+        margin: 24px 0;
+        position: relative;
+        text-align: center;
+    }
+
+    .auth-divider::before {
+        /* Function: Line before divider text */
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: #e5e7eb;
+    }
+
+    .auth-divider span {
+        /* Function: Divider text styling */
+        background: white;
+        padding: 0 16px;
+        font-size: 12px;
+        color: #9ca3af;
+        position: relative;
+    }
+
+    /* ========== FUNCTION: AUTH SOCIAL BUTTONS ========== */
+    /* Purpose: Style social login/register buttons */
+    .auth-social-btn {
+        /* Function: Secondary button for social auth */
+        flex: 1;
+        padding: 10px 12px;
+        background: #f3f4f6;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: 13px;
+    }
+
+    .auth-social-btn:hover {
+        /* Function: Highlight social button on hover */
+        background: #e5e7eb;
+    }
+
+    .auth-social-buttons {
+        /* Function: Container for social buttons */
+        display: flex;
+        gap: 12px;
+    }
+
+    /* ========== FUNCTION: AUTH FOOTER ========== */
+    /* Purpose: Style footer section of auth card */
+    .auth-footer {
+        /* Function: Footer border and padding */
+        padding: 16px 32px;
+        border-top: 1px solid #e5e7eb;
+        background: #f9fafb;
+        text-align: center;
+        font-size: 14px;
+        color: #6b7280;
+    }
+
+    .auth-footer a {
+        /* Function: Link styling in footer */
+        color: #3b82f6;
+        font-weight: 600;
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+    .auth-footer a:hover {
+        /* Function: Highlight footer link */
+        color: #1e40af;
+    }
+
+    /* ========== FUNCTION: AUTH ERROR MESSAGE ========== */
+    /* Purpose: Display validation errors */
+    .auth-error {
+        /* Function: Style error message text */
+        margin-top: 4px;
+        font-size: 12px;
+        color: #dc2626;
+        display: block;
+    }
+
+    .auth-input.error {
+        /* Function: Highlight input field with error */
+        border-color: #dc2626;
+        background-color: #fef2f2;
+    }
+
+    /* ========== FUNCTION: AUTH INFO TEXT ========== */
+    /* Purpose: Display informational text below card */
+    .auth-info {
+        /* Function: Info text styling */
+        margin-top: 32px;
+        text-align: center;
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.6);
+    }
+}
+
+/* ===== TABLET: MEDIUM SCREENS (768px - 900px) ===== */
+@media screen and (min-width: 769px) and (max-width: 900px) {
+    /* ========== FUNCTION: TABLET AUTH PAGE ========== */
+    /* Purpose: White background for tablet auth pages */
+    body.auth-page {
+        background-color: white;
+    }
+
+    /* ========== FUNCTION: TABLET AUTH CARD ========== */
+    /* Purpose: Adjust auth card for tablet screens */
+    .auth-card {
+        /* Function: Slightly wider card on tablet */
+        max-width: 450px;
+    }
+
+    .auth-form {
+        /* Function: Increase padding on tablet */
+        padding: 40px;
+    }
+}
+
+/* ===== EXTRA SMALL: COMPACT MOBILE (Below 500px) ===== */
+@media screen and (max-width: 500px) {
+    /* ========== FUNCTION: COMPACT MOBILE AUTH FORM ========== */
+    /* Purpose: Optimize auth form for tiny screens */
+    .auth-form {
+        /* Function: Reduce padding on very small screens */
+        padding: 24px;
+    }
+
+    .auth-header {
+        /* Function: Reduce header padding on compact screens */
+        padding: 24px 20px;
+    }
+
+    .auth-header h1 {
+        /* Function: Smaller title on compact screens */
+        font-size: 24px;
+    }
+
+    .auth-footer {
+        /* Function: Reduce footer padding */
+        padding: 12px 24px;
+    }
+
+    .auth-input {
+        /* Function: Reduce input padding on compact screens */
+        padding: 10px 12px;
+        padding-left: 36px;
+        margin-bottom: 16px;
+        font-size: 13px;
+    }
+
+    .auth-btn {
+        /* Function: Reduce button padding on compact screens */
+        padding: 10px 12px;
+        margin-bottom: 20px;
+        font-size: 13px;
+    }
+
+    .auth-social-btn {
+        /* Function: Smaller social buttons on compact screens */
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+}
+
+/* ===== DESKTOP: LARGE SCREENS (900px and up) ===== */
+@media screen and (min-width: 901px) {
+    /* ========== FUNCTION: DESKTOP AUTH PAGE ========== */
+    /* Purpose: White background for desktop auth pages */
+    body.auth-page {
+        background-color: white;
+    }
+
+    /* ========== FUNCTION: DESKTOP AUTH CARD ========== */
+    /* Purpose: Optimize auth card for large screens */
+    .auth-card {
+        /* Function: Wider card with more spacing on desktop */
+        max-width: 500px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    .auth-form {
+        /* Function: Generous padding on desktop */
+        padding: 48px;
+    }
+
+    .auth-input {
+        /* Function: Larger input on desktop */
+        padding: 14px 18px;
+        padding-left: 44px;
+        font-size: 15px;
+        margin-bottom: 24px;
+    }
+
+    .auth-btn {
+        /* Function: Larger button on desktop */
+        padding: 14px 20px;
+        margin-bottom: 28px;
+        font-size: 15px;
+    }
+
+    .auth-btn:hover {
+        /* Function: Enhanced hover effect on desktop */
+        box-shadow: 0 15px 35px rgba(59, 130, 246, 0.4);
+    }
+}

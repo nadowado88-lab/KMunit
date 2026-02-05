@@ -1,0 +1,74 @@
+/* ========== LIST VIEW COMPONENT STYLES ========== */
+/* Alternative list/row layout for document display */
+
+/* ===== MOBILE FIRST: BASE STYLES (320px - 768px) ===== */
+@media screen and (max-width: 768px) {
+    /* ========== FUNCTION: LIST VIEW LAYOUT ========== */
+    /* Purpose: Style document display in list/row format instead of grid */
+    .doc-grid.list-view .doc {
+        /* Function: Create flexible row layout for document list items */
+        padding: 10px 12px;
+        min-height: 50px;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        align-content: space-between;
+    }
+
+    .doc-grid.list-view .doc span {
+        /* Function: Size icon for list view (smaller than grid view) */
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+    .doc-grid.list-view .doc p {
+        /* Function: Style document name in list view */
+        font-size: 13px;
+        min-width: 120px;
+    }
+
+    .doc-grid.list-view .doc small {
+        /* Function: Display metadata with right alignment and truncation */
+        font-size: 10px;
+        min-width: 80px;
+        margin-left: 8px;
+        margin-right: 8px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        align-self: flex-end;
+        width: 100%;
+        text-align: right;
+        margin-top: auto;
+    }
+}
+
+/* ===== EXTRA SMALL: COMPACT MOBILE (Below 500px) ===== */
+@media screen and (max-width: 500px) {
+    /* ========== FUNCTION: COMPACT MOBILE LIST VIEW ========== */
+    /* Purpose: Optimize list view layout for very small screens */
+    .doc-grid.list-view .doc {
+        /* Function: Reduced padding for list items on compact screens */
+        padding: 8px 10px;
+        min-height: 45px;
+    }
+
+    .doc-grid.list-view .doc span {
+        /* Function: Smaller icons in list view on compact screens */
+        font-size: 16px;
+        margin-right: 10px;
+    }
+
+    .doc-grid.list-view .doc p {
+        /* Function: Smaller document name in list on compact screens */
+        font-size: 12px;
+        min-width: 100px;
+    }
+
+    .doc-grid.list-view .doc small {
+        /* Function: Smaller metadata in list on compact screens */
+        font-size: 9px;
+        min-width: 70px;
+        margin-left: 6px;
+        margin-right: 6px;
+    }
+}

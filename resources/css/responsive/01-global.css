@@ -1,0 +1,27 @@
+/* ========== GLOBAL & LAYOUT STYLES ========== */
+/* Base styles, box-sizing, and main container layout */
+
+/* ===== MOBILE FIRST: BASE STYLES (320px - 768px) ===== */
+@media screen and (max-width: 768px) {
+    /* ========== FUNCTION: GLOBAL STYLING & LAYOUT ========== */
+    /* Purpose: Establish foundational box model and container layout for mobile */
+    * {
+        /* Function: Apply border-box sizing model to all elements for consistent spacing */
+        box-sizing: border-box;
+    }
+
+    html,
+    body {
+        /* Function: Full-screen coverage for mobile viewport */
+        width: 100%;
+        height: 100%;
+    }
+
+    .container {
+        /* Function: Create vertical flex layout for mobile (sidebar on top) */
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        height: auto;
+    }
+}

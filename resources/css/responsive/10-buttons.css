@@ -1,0 +1,33 @@
+/* ========== BUTTON & ICON BUTTON COMPONENT STYLES ========== */
+/* Action buttons, icon buttons, and various button styling */
+
+/* ===== MOBILE FIRST: BASE STYLES (320px - 768px) ===== */
+@media screen and (max-width: 768px) {
+    /* ========== FUNCTION: ACTION BUTTONS (ICON BUTTONS) ========== */
+    /* Purpose: Create small icon buttons for document actions */
+    .action-btn {
+        /* Function: Create small square icon buttons for edit/delete/etc actions */
+        width: 22px;
+        height: 22px;
+        font-size: 9px;
+    }
+}
+
+/* ===== EXTRA SMALL: COMPACT MOBILE (Below 500px) ===== */
+@media screen and (max-width: 500px) {
+    /* ========== FUNCTION: COMPACT MOBILE ICON BUTTONS ========== */
+    /* Purpose: Reduce icon button sizes for very small screens */
+    .action-btn {
+        /* Function: Smaller action buttons on compact screens */
+        width: 20px;
+        height: 20px;
+        font-size: 8px;
+    }
+
+    .doc-star-btn {
+        /* Function: Smaller star/favorite button on compact screens */
+        width: 22px;
+        height: 22px;
+        font-size: 10px;
+    }
+}

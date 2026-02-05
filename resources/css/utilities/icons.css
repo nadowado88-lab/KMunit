@@ -1,0 +1,87 @@
+/* ===== DOCUMENT ICON COLORS ===== */
+/* PDF file icon color - red */
+.file-pdf-icon {
+    color: var(--accent-red);
+    font-size: 40px;
+}
+
+/* Word document icon color - blue */
+.file-docx-icon {
+    color: var(--primary-dark);
+    font-size: 40px;
+}
+
+/* Excel spreadsheet icon color - green */
+.file-excel-icon {
+    color: var(--accent-green);
+    font-size: 40px;
+}
+
+/* ===== STATISTICS CARD ICONS ===== */
+/* Icon background container in stats card */
+.stats-card-icon {
+    background: var(--icon-blue);
+    border-radius: 15px;
+    padding: 8px 10px;
+    display: inline-block;
+    color: var(--icon-blue-dark);
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+/* Grey badge for stats card (e.g., "of 50 GB") */
+.stats-card-icon-grey {
+    position: absolute;
+    top:    px;
+    right: 12px;
+    background: var(--icon-gray);
+    border-radius: 15px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--icon-gray-dark);
+    white-space: nowrap;
+}
+
+.stats-card-icon-grey p {
+    margin: 0;
+    font-size: 11px;
+}
+
+/* Red badge for stats card (e.g., "2 expiring soon") */
+.stats-card-icon-red {
+    position: absolute;
+    top:    px;
+    right: 12px;
+    background: var(--icon-red);
+    border-radius: 15px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent-red-dark);
+    white-space: nowrap;
+}
+
+.stats-card-icon-red p {
+    margin: 0;
+    font-size: 11px;
+}
+
+/* Green badge for stats card (e.g., "+12%", "+ 3 this week") */
+.stats-card-icon-green {
+    position: absolute;
+    top:    px;
+    right: 12px;
+    background: var(--icon-green);
+    border-radius: 15px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent-green);
+    white-space: nowrap;
+}
+
+.stats-card-icon-green p {
+    margin: 0;
+    font-size: 11px;
+}

@@ -1,0 +1,126 @@
+/* ===== UPLOAD MODAL STYLES ===== */
+/* Upload drag-and-drop zone styling */
+.drop-zone {
+    border: 2px dashed var(--primary-color);
+    border-radius: 10px;
+    padding: 40px 20px;
+    text-align: center;
+    background: var(--accent-blue-light);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.drop-zone:hover {
+    border-color: var(--primary-dark);
+    background: #e6f2ff;
+}
+
+.drop-zone.drag-over {
+    border-color: var(--primary-dark);
+    background: #e6f2ff;
+    transform: scale(1.02);
+}
+
+.drop-icon {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+/* Drop zone heading */
+.drop-zone h4 {
+    margin: 10px 0 5px;
+    color: var(--secondary-color);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.drop-zone p {
+    color: var(--gray-400);
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+/* Browse files button styling */
+.btn-browse {
+    background: var(--primary-color);
+    color: var(--white);
+    border: none;
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 10px;
+}
+
+.btn-browse:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--shadow-blue);
+}
+
+.drop-zone-text {
+    margin-bottom: 10px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* ===== FILE TYPE BADGES SECTION ===== */
+/* Container for supported file type badges */
+.file-types {
+    margin-top: 20px;
+    padding: 15px;
+    background: var(--gray-50);
+    border-radius: 8px;
+}
+
+.file-types-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--secondary-color);
+    margin: 0 0 10px;
+}
+
+/* Container for file type badges */
+.file-type-list {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Individual file type badge styling */
+.file-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* PDF file type badge - red */
+.pdf-badge {
+    background: var(--accent-red-light);
+    color: #c0392b;
+}
+
+/* Word document badge - blue */
+.doc-badge {
+    background: #e6f3ff;
+    color: var(--primary-dark);
+}
+
+/* Excel spreadsheet badge - green */
+.excel-badge {
+    background: var(--accent-green-light);
+    color: var(--accent-green);
+}
+
+/* Image file badge - pink */
+.img-badge {
+    background: var(--accent-pink-light);
+    color: var(--accent-pink);
+}

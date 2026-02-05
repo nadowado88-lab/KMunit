@@ -1,0 +1,103 @@
+/* ========== MODAL DIALOG COMPONENT STYLES ========== */
+/* Modal popup windows with header, body, and action buttons */
+
+/* ===== MOBILE FIRST: BASE STYLES (320px - 768px) ===== */
+@media screen and (max-width: 768px) {
+    /* ========== FUNCTION: MODAL DIALOG CONTAINER ========== */
+    /* Purpose: Create responsive modal backdrop and content wrapper */
+    .modal-backdrop {
+        /* Function: Add padding around modal for visual breathing room */
+        padding: 10px;
+    }
+
+    .modal-content {
+        /* Function: Constrain modal width and ensure responsiveness */
+        width: 100%;
+        max-width: 500px;
+    }
+
+    /* ========== FUNCTION: MODAL HEADER ========== */
+    /* Purpose: Style modal title and close button area */
+    .modal-header {
+        /* Function: Add padding to modal header section */
+        padding: 12px 15px;
+    }
+
+    .modal-header h3 {
+        /* Function: Size modal title appropriately */
+        font-size: 16px;
+    }
+
+    .modal-header small {
+        /* Function: Hide supplementary text in mobile modal header */
+        display: none;
+    }
+
+    /* ========== FUNCTION: MODAL BODY CONTENT ========== */
+    /* Purpose: Style inputs and text within modal body */
+    .modal-body {
+        /* Function: Add padding to modal content area */
+        padding: 12px 15px;
+    }
+
+    .modal-body p {
+        /* Function: Style descriptive text in modal */
+        font-size: 12px;
+    }
+
+    .modal-body input[type="text"],
+    .modal-body select {
+        /* Function: Style form inputs and dropdowns in modal */
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    /* ========== FUNCTION: MODAL ACTION BUTTONS ========== */
+    /* Purpose: Arrange and style modal action buttons (submit, cancel, etc) */
+    .modal-actions {
+        /* Function: Add padding and spacing to button container */
+        padding: 10px 15px;
+        gap: 6px;
+    }
+
+    .btn-cancel,
+    .btn-primary,
+    .btn-upload,
+    .btn-delete {
+        /* Function: Make buttons equal width and styled for mobile */
+        padding: 6px 12px;
+        font-size: 12px;
+        flex: 1;
+    }
+}
+
+/* ===== EXTRA SMALL: COMPACT MOBILE (Below 500px) ===== */
+@media screen and (max-width: 500px) {
+    /* ========== FUNCTION: COMPACT MOBILE MODALS ========== */
+    /* Purpose: Optimize modal display for very small screens */
+    .modal-header h3 {
+        /* Function: Smaller modal title on compact screens */
+        font-size: 14px;
+    }
+
+    .modal-body p {
+        /* Function: Smaller modal body text on compact screens */
+        font-size: 11px;
+    }
+
+    .modal-body input[type="text"],
+    .modal-body select {
+        /* Function: Smaller form inputs in modals on compact screens */
+        padding: 6px;
+        font-size: 11px;
+    }
+
+    .btn-cancel,
+    .btn-primary,
+    .btn-upload,
+    .btn-delete {
+        /* Function: Smaller buttons for modals on compact screens */
+        padding: 5px 10px;
+        font-size: 11px;
+    }
+}

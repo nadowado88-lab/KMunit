@@ -1,0 +1,309 @@
+/* Dark mode toggle switch styling */
+.dark-mode-toggle {
+    position: relative;
+    display: inline-flex;
+    cursor: pointer;
+}
+
+.dark-mode-toggle input {
+    display: none;
+}
+
+.toggle-slider {
+    display: flex;
+    align-items: center;
+    width: 50px;
+    height: 28px;
+    background-color: var(--gray-100);
+    border-radius: 50px;
+    position: relative;
+    transition: background-color 0.3s ease;
+    border: 1px solid var(--gray-100);
+}
+
+.toggle-slider::before {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: var(--white);
+    left: 2px;
+    transition: left 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.dark-mode-toggle input:checked + .toggle-slider {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.dark-mode-toggle input:checked + .toggle-slider::before {
+    left: 24px;
+}
+
+/* Dark mode theme variables override */
+html.dark-mode {
+    --bg-color: #1a1a1a;
+    --text-color: #f0f0f0;
+    --text-secondary: #c0c0c0;
+    --text-muted: #888888;
+    --white: #2a2a2a;
+    --gray-50: #3a3a3a;
+    --gray-100: #444444;
+    --gray-200: #555555;
+    --gray-300: #666666;
+    --gray-700: #b0b0b0;
+    --gray-900: #1a1a1a;
+    --secondary-color: #e0e0e0;
+    --primary-lighter: #1a3a4a;
+    --primary-light: #1a4a5a;
+    --overlay-dark: rgba(255, 255, 255, 0.1);
+    --border-color: #555555;
+}
+
+html.dark-mode body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+html.dark-mode .sidebar {
+    background-color: var(--gray-50);
+    border-right-color: var(--gray-200);
+    border-bottom-color: var(--gray-200);
+}
+
+html.dark-mode .sidebar h2 {
+    color: var(--text-color);
+}
+
+html.dark-mode .sidebar .subtitle {
+    color: var(--text-muted);
+}
+
+html.dark-mode .sidebar-nav .nav-btn {
+    background-color: transparent;
+    color: var(--text-secondary);
+    border-color: transparent;
+}
+
+html.dark-mode .sidebar-nav .nav-btn:hover,
+html.dark-mode .sidebar-nav .nav-btn.active {
+    background-color: var(--gray-100);
+    color: var(--text-color);
+}
+
+html.dark-mode .sidebar .upload-btn {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border-color: var(--primary-color);
+}
+
+html.dark-mode .sidebar .settings-btn {
+    background-color: var(--gray-100);
+    color: var(--text-secondary);
+    border-color: var(--gray-200);
+}
+
+html.dark-mode .sidebar .settings-btn:hover {
+    background-color: var(--gray-200);
+}
+
+html.dark-mode .main {
+    background-color: var(--bg-color);
+}
+
+html.dark-mode .top-bar {
+    background-color: transparent;
+}
+
+html.dark-mode .top-bar input,
+html.dark-mode .top-bar select {
+    background-color: var(--gray-50);
+    color: var(--text-color);
+    border-color: var(--gray-200);
+}
+
+html.dark-mode .top-bar input::placeholder {
+    color: var(--text-muted);
+}
+
+html.dark-mode .top-bar button {
+    background-color: var(--gray-50);
+    color: var(--text-secondary);
+    border-color: var(--gray-200);
+}
+
+html.dark-mode .top-bar button:hover {
+    background-color: var(--gray-100);
+    border-color: var(--gray-200);
+}
+
+html.dark-mode .round-btn.notification-btn {
+    background-color: var(--primary-lighter);
+    border-color: var(--primary-light);
+    color: var(--accent-yellow);
+}
+
+html.dark-mode .round-btn.account-btn {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--white);
+}
+
+html.dark-mode .stats-card {
+    background-color: var(--gray-50);
+    border-color: var(--gray-200);
+    color: var(--text-color);
+}
+
+html.dark-mode .stats-card p {
+    color: var(--text-secondary);
+}
+
+html.dark-mode .doc {
+    background-color: var(--gray-50);
+    border-color: var(--gray-200);
+    color: var(--text-color);
+}
+
+html.dark-mode .doc p,
+html.dark-mode .doc small {
+    color: var(--text-secondary);
+}
+
+html.dark-mode .modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+html.dark-mode .modal-content {
+    background-color: var(--gray-50);
+    border-color: var(--gray-200);
+}
+
+html.dark-mode .modal-header {
+    background-color: var(--gray-100);
+    border-bottom-color: var(--gray-200);
+}
+
+html.dark-mode .modal-header h3 {
+    color: var(--text-color);
+}
+
+html.dark-mode .modal-header small {
+    color: var(--text-muted);
+}
+
+html.dark-mode .modal-close {
+    color: var(--text-muted);
+}
+
+html.dark-mode .modal-close:hover {
+    color: var(--text-color);
+}
+
+html.dark-mode .modal-body {
+    color: var(--text-color);
+}
+
+html.dark-mode .modal-body input,
+html.dark-mode .modal-body select {
+    background-color: var(--gray-100);
+    color: var(--text-color);
+    border-color: var(--gray-200);
+}
+
+html.dark-mode .modal-body input::placeholder {
+    color: var(--text-muted);
+}
+
+html.dark-mode .modal-body label {
+    color: var(--text-secondary);
+}
+
+html.dark-mode .btn-cancel {
+    background-color: var(--gray-100);
+    color: var(--text-color);
+    border-color: var(--gray-200);
+}
+
+html.dark-mode .btn-cancel:hover {
+    background-color: var(--gray-200);
+}
+
+html.dark-mode .btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border-color: var(--primary-color);
+}
+
+html.dark-mode .btn-primary:hover {
+    background-color: var(--primary-dark);
+}
+
+html.dark-mode .dropdown-menu {
+    background-color: var(--gray-50);
+    border-color: var(--gray-200);
+}
+
+html.dark-mode .more-actions-dropdown .more-action-item {
+    color: var(--text-secondary);
+    border-color: var(--gray-200);
+}
+
+html.dark-mode .more-actions-dropdown .more-action-item:hover {
+    background-color: var(--gray-100);
+    color: var(--text-color);
+}
+
+html.dark-mode .view-toggle-btn {
+    background-color: var(--gray-100);
+    color: var(--text-secondary);
+    border-color: var(--gray-200);
+}
+
+html.dark-mode .view-toggle-btn.active {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border-color: var(--primary-color);
+}
+
+html.dark-mode .filter {
+    background-color: var(--gray-50);
+    color: var(--text-color);
+}
+
+html.dark-mode .grid-controls {
+    border-bottom-color: var(--gray-200);
+}
+
+html.dark-mode .doc-star-btn {
+    background-color: var(--gray-100);
+    color: var(--text-secondary);
+    border-color: var(--gray-200);
+}
+
+html.dark-mode .doc-star-btn:hover,
+html.dark-mode .doc-star-btn.starred {
+    background-color: var(--accent-yellow-light);
+    color: var(--accent-yellow);
+    border-color: var(--accent-yellow);
+}
+
+html.dark-mode hr {
+    border-color: var(--gray-200);
+}
+
+html.dark-mode .account-dropdown {
+    background-color: var(--gray-50);
+    border-color: var(--gray-200);
+}
+
+html.dark-mode .account-menu-item {
+    color: var(--text-secondary);
+}
+
+html.dark-mode .account-menu-item:hover {
+    background-color: var(--gray-100);
+    color: var(--text-color);
+}

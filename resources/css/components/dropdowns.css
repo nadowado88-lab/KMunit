@@ -1,0 +1,136 @@
+/* ===== DROPDOWN MENU SECTION ===== */
+.doc-actions {
+    position: relative;
+}
+
+.more-actions-dropdown {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px var(--shadow-md);
+    min-width: 220px;
+    display: none;
+    z-index: 1000;
+    overflow: visible;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.more-actions-dropdown.active {
+    display: block;
+    animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.more-actions-group {
+    border-bottom: 1px solid var(--gray-50);
+    padding: 8px 0;
+}
+
+.more-actions-group:last-child {
+    border-bottom: none;
+}
+
+.more-action-item {
+    width: 100%;
+    padding: 6px 8px;
+    border: none;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--gray-700);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    white-space: nowrap;
+}
+
+.more-action-item:hover {
+    background-color: var(--gray-50);
+    color: var(--accent-blue);
+}
+
+.more-action-item i {
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+}
+
+.more-action-item.delete-item {
+    color: var(--accent-red);
+}
+
+.more-action-item.delete-item:hover {
+    background-color: var(--accent-red-light);
+    color: var(--accent-red);
+}
+/* ===== ACCOUNT MENU DROPDOWN ===== */
+.account-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.account-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: var(--border-radius-sm);
+    box-shadow: 0 4px 12px var(--shadow-md);
+    min-width: 160px;
+    display: none;
+    z-index: 1000;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.account-dropdown.active {
+    display: block;
+    animation: slideDown 0.2s ease-out;
+}
+
+.account-menu-item {
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text-secondary);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    white-space: nowrap;
+}
+
+.account-menu-item:hover {
+    background-color: var(--gray-50);
+    color: var(--text-color);
+}
+
+.account-menu-item i {
+    font-size: 16px;
+    width: 16px;
+    text-align: center;
+}

@@ -1,0 +1,63 @@
+/* ========== TOP BAR / FILTER CONTROLS STYLES ========== */
+/* Search, filter dropdowns, and control buttons in the filter bar */
+
+/* ===== MOBILE FIRST: BASE STYLES (320px - 768px) ===== */
+@media screen and (max-width: 768px) {
+    /* ========== FUNCTION: TOP BAR / FILTER CONTROLS ========== */
+    /* Purpose: Arrange search, filter, and action controls for mobile */
+    .top-bar {
+        /* Function: Stack filter controls vertically on mobile */
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+
+    .top-bar-left {
+        /* Function: Left side controls (search input, dropdown) full width */
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: stretch;
+    }
+
+    .top-bar input,
+    .top-bar select {
+        /* Function: Make filter inputs full width for mobile */
+        width: 100%;
+        min-width: 0;
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+
+    .top-bar-right {
+        /* Function: Hide right side action buttons on mobile (show on larger screens) */
+        width: 100%;
+        gap: 8px;
+        display: none;
+    }
+
+    .top-bar button {
+        /* Function: Style filter bar action buttons for mobile */
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+}
+
+/* ===== EXTRA SMALL: COMPACT MOBILE (Below 500px) ===== */
+@media screen and (max-width: 500px) {
+    /* ========== FUNCTION: COMPACT MOBILE TOP BAR ========== */
+    /* Purpose: Optimize filter controls for very small screens */
+    .top-bar input,
+    .top-bar select,
+    .top-bar button {
+        /* Function: Reduce font size for all top bar elements on compact screens */
+        font-size: 11px;
+    }
+
+    .top-bar button {
+        /* Function: Tighter padding on buttons for compact screens */
+        padding: 5px 10px;
+    }
+}
