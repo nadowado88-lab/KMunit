@@ -14,20 +14,23 @@
                 <small>or click the button below to browse</small>
                 <p>or</p>
                 <button type="button" class="btn-browse" id="browseBtn">Browse Files</button>
-                <input type="file" id="file-input" multiple accept=".pdf,.docx,.xlsx,.png,.jpg,.jpeg" style="display: none;" />
+                <input type="file" id="file-input" multiple accept="application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,image/png,image/jpeg,.pdf,.docx,.doc,.xlsx,.xls,.png,.jpg,.jpeg" style="display: none;" />
             </div>
 
             <!-- Upload Progress Section -->
-            <div id="uploadProgress" style="display: none; margin-top: 20px; display: flex; flex-direction: column; gap: 10px;"></div>
+            <div id="uploadProgress" style="display: none; margin-top: 20px; flex-direction: column; gap: 10px;"></div>
 
             <div class="file-types">
                 <p class="file-types-label">Supported formats:</p>
                 <div class="file-type-list">
                     <span>.pdf</span>
                     <span>.docx</span>
+                    <span>.doc</span>
                     <span>.xlsx</span>
+                    <span>.xls</span>
                     <span>.png</span>
                     <span>.jpg</span>
+                    <span>.jpeg</span>
                 </div>
             </div>
 

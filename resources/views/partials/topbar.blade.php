@@ -10,7 +10,6 @@
     </div>
 
     <div class="top-bar-right">
-        <button class="round-btn notification-btn"><i class="bi bi-bell-fill"></i></button>
         <div class="account-menu">
             <button class="round-btn account-btn" onclick="toggleAccountMenu(event)"><i class="bi bi-person-fill"></i></button>
             <div class="account-dropdown" id="accountDropdown">

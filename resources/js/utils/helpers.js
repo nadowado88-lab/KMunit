@@ -69,6 +69,19 @@ function initStarredDocuments() {
     });
 }
 
+// Auto-collapse sidebar on mobile view
+function autoCollapseSidebar() {
+    const sidebar = document.querySelector('.sidebar');
+    if (!sidebar) return;
+    
+    // Check if screen width is 768px or less (mobile view)
+    if (window.innerWidth <= 768) {
+        sidebar.classList.add('collapsed');
+    } else {
+        sidebar.classList.remove('collapsed');
+    }
+}
+
 // Toggle sidebar on mobile
 function toggleSidebar() {
     const sidebar = document.querySelector('.sidebar');
@@ -76,6 +89,12 @@ function toggleSidebar() {
         sidebar.classList.toggle('collapsed');
     }
 }
+
+// Listen for window resize and auto-collapse sidebar
+window.addEventListener('resize', autoCollapseSidebar);
+
+// Auto-collapse sidebar on page load
+document.addEventListener('DOMContentLoaded', autoCollapseSidebar);
 
 // Generic modal close function
 function closeModal(modalId) {
@@ -139,4 +158,5 @@ window.attachActionListeners = attachActionListeners;
 window.initializeApp = initializeApp;
 window.initStarredDocuments = initStarredDocuments;
 window.toggleSidebar = toggleSidebar;
+window.autoCollapseSidebar = autoCollapseSidebar;
 window.closeModal = closeModal;

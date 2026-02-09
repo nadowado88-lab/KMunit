@@ -5,7 +5,12 @@ function setupDragDrop() {
     const fileInput = document.getElementById('file-input');
     const uploadModal = document.getElementById('uploadModal');
 
-    if (!dropZone) return;
+    if (!dropZone) {
+        console.warn('dropZone element not found - drag and drop will not work');
+        return;
+    }
+
+    console.log('Setting up drag and drop for upload');
 
     // Prevent default drag behaviors
     ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
@@ -48,24 +53,47 @@ function setupDragDrop() {
 }
 
 function uploadFiles(files) {
-    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
     
-    // Create a container for progress indicators
-    const progressContainer = document.getElementById('uploadProgress');
+    if (!csrfToken) {
+        console.error('CSRF token not found');
+        alert('Security error: CSRF token not found. Please refresh the page.');
+        return;
+    }
+    
+    console.log(`Starting upload of ${files.length} files`);
+    
+    // Show progress container
+    let progressContainer = document.getElementById('uploadProgress');
     if (!progressContainer) {
         const container = document.createElement('div');
         container.id = 'uploadProgress';
         container.style.cssText = 'margin-top: 20px; display: flex; flex-direction: column; gap: 10px;';
-        document.getElementById('dropZone')?.parentElement?.insertBefore(container, document.getElementById('dropZone')?.nextElementSibling);
+        const dropZone = document.getElementById('dropZone');
+        if (dropZone && dropZone.parentElement) {
+            dropZone.parentElement.insertBefore(container, dropZone.nextElementSibling);
+        }
+        progressContainer = container;
     }
+    progressContainer.style.display = 'flex';
 
-    Array.from(files).forEach((file) => {
+    Array.from(files).forEach((file, index) => {
         // Validate file type
-        const validTypes = ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 
-                           'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'image/png', 'image/jpeg', 'image/jpg'];
+        const validTypes = [
+            'application/pdf',
+            'application/msword',
+            'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'application/vnd.ms-excel',
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'image/png',
+            'image/jpeg'
+        ];
         
-        if (!validTypes.includes(file.type)) {
-            console.warn(`File type not supported: ${file.name}`);
+        const fileType = file.type || 'unknown';
+        console.log(`File ${index + 1}: ${file.name} (${fileType})`);
+        
+        if (!validTypes.includes(fileType)) {
+            console.warn(`File type not supported: ${file.name} (${fileType})`);
             return;
         }
 
@@ -85,60 +113,90 @@ function uploadFiles(files) {
                 <div class="progress-bar">
                     <div class="progress-fill" style="width: 0%"></div>
                 </div>
+                <div class="progress-status" style="font-size: 12px; color: #999; margin-top: 4px;">Uploading...</div>
             </div>
         `;
         
-        const progressContainer = document.getElementById('uploadProgress');
-        if (progressContainer) {
-            progressContainer.appendChild(progressDiv);
+        const currentProgressContainer = document.getElementById('uploadProgress');
+        if (currentProgressContainer) {
+            currentProgressContainer.appendChild(progressDiv);
         }
 
         // Upload file
+        console.log(`Uploading file: ${file.name}`);
         fetch('/documents/upload', {
             method: 'POST',
             body: formData,
+            headers: {
+                'X-CSRF-TOKEN': csrfToken,
+                'Accept': 'application/json'
+            }
         })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
+        .then(response => {
+            console.log(`Upload response status: ${response.status}`);
+            return response.json().then(data => ({ status: response.status, data }));
+        })
+        .then(({ status, data }) => {
+            const statusDiv = progressDiv.querySelector('.progress-status');
+            if (status === 201 && data.success) {
+                console.log(`Upload successful: ${file.name}`);
                 progressDiv.querySelector('.progress-percentage').textContent = '100%';
                 progressDiv.querySelector('.progress-fill').style.width = '100%';
+                if (statusDiv) statusDiv.textContent = 'Complete!';
                 
-                // Update documents list
+                // Update documents list after all uploads complete
                 setTimeout(() => {
+                    console.log('Reloading documents...');
                     loadDocuments();
                     // Close modal after successful upload
                     const modal = document.getElementById('uploadModal');
                     if (modal) modal.style.display = 'none';
-                    // Clear progress
-                    const container = document.getElementById('uploadProgress');
-                    if (container) container.innerHTML = '';
-                }, 1000);
+                    // Clear progress after delay
+                    setTimeout(() => {
+                        const container = document.getElementById('uploadProgress');
+                        if (container) container.innerHTML = '';
+                    }, 500);
+                }, 500);
             } else {
-                console.error('Upload failed: ' + data.message);
+                console.error('Upload failed:', data);
+                if (statusDiv) statusDiv.textContent = `Error: ${data.message || 'Unknown error'}`;
+                if (statusDiv) statusDiv.style.color = '#d32f2f';
             }
         })
         .catch(error => {
-            console.error('Error:', error);
+            console.error('Network error:', error);
+            const statusDiv = progressDiv.querySelector('.progress-status');
+            if (statusDiv) {
+                statusDiv.textContent = `Error: Network error`;
+                statusDiv.style.color = '#d32f2f';
+            }
         });
     });
 }
 
 function loadDocuments() {
-    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
     
+    console.log('Loading documents from /documents/');
     fetch('/documents/', {
         method: 'GET',
         headers: {
             'Accept': 'application/json',
-            'X-CSRF-TOKEN': csrfToken
+            'X-CSRF-TOKEN': csrfToken || ''
         }
     })
-    .then(response => response.json())
+    .then(response => {
+        console.log(`Documents fetch status: ${response.status}`);
+        return response.json();
+    })
     .then(documents => {
+        console.log(`Loaded ${documents.length} documents`);
         displayDocuments(documents);
     })
-    .catch(error => console.error('Error loading documents:', error));
+    .catch(error => {
+        console.error('Error loading documents:', error);
+        alert('Failed to load documents: ' + error.message);
+    });
 }
 
 function displayDocuments(documents) {
@@ -375,6 +433,7 @@ function handleShareIcon(id) {
 window.setupDragDrop = setupDragDrop;
 window.uploadFiles = uploadFiles;
 window.loadDocuments = loadDocuments;
+window.displayDocuments = displayDocuments;
 window.deleteDocument = deleteDocument;
 window.editDocument = editDocument;
 window.renameDocument = renameDocument;

@@ -8,26 +8,41 @@ function setupUploadModal() {
     const browseBtn = document.getElementById('browseBtn');
     const fileInput = document.getElementById('file-input');
 
+    if (!uploadModal) {
+        console.error('uploadModal element not found');
+        return;
+    }
+
+    console.log('Setting up upload modal');
+
     if (uploadBtn && uploadModal) {
         uploadBtn.addEventListener('click', () => {
+            console.log('Upload button clicked');
             uploadModal.style.display = 'flex';
+            // Reset file input on modal open
+            if (fileInput) {
+                fileInput.value = '';
+            }
         });
     }
 
     if (closeModalBtn && uploadModal) {
         closeModalBtn.addEventListener('click', () => {
+            console.log('Close button clicked');
             uploadModal.style.display = 'none';
         });
     }
 
     if (cancelBtn && uploadModal) {
         cancelBtn.addEventListener('click', () => {
+            console.log('Cancel button clicked');
             uploadModal.style.display = 'none';
         });
     }
 
     if (browseBtn && fileInput) {
         browseBtn.addEventListener('click', () => {
+            console.log('Browse button clicked');
             fileInput.click();
         });
     }
@@ -35,6 +50,7 @@ function setupUploadModal() {
     if (uploadModal) {
         uploadModal.addEventListener('click', (e) => {
             if (e.target === uploadModal) {
+                console.log('Backdrop clicked');
                 uploadModal.style.display = 'none';
             }
         });
